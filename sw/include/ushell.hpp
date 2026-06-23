@@ -571,24 +571,26 @@ void Dataflow::execute(size_t current_size) {
         if (!check()) throw std::runtime_error("Dataflow validation failed");
     }
 
-    // Stage host buffers down to device memory.
+    // Stage host buffers down to device memory. Clamp per-buffer: intermediate
+    // buffers (e.g. SHA hash = 32 B) must not receive current_size bytes when
+    // current_size is the much-larger input size.
     for (auto& buffer : buffers) {
         if (buffer->get_internal_buffer()) {
+            size_t buf_size = buffer->get_size();
+            size_t write_size = current_size > 0 ? std::min(current_size, buf_size) : buf_size;
             dfg::write_buffer(buffer->get_internal_buffer(),
                               buffer->get_host_ptr(),
-                              current_size > 0 ? current_size : buffer->get_size());
+                              write_size);
         }
     }
 
     clear_completed();
 
+    // SG entry lengths get set per-node below — don't pre-populate with
+    // current_size here (would override smaller intermediate-buffer lengths).
     std::vector<dfg::sgEntry> sg(nodes.size());
     for (size_t i = 0; i < nodes.size(); i++) {
         memset(&sg[i], 0, sizeof(dfg::sgEntry));
-        if (current_size > 0) {
-            sg[i].local.src_len = current_size;
-            sg[i].local.dst_len = current_size;
-        }
         sg[i].local.src_stream = 1; // HOST_STREAM
         sg[i].local.dst_stream = 1;
     }
@@ -608,13 +610,17 @@ void Dataflow::execute(size_t current_size) {
             if (buffer_map.find(*next) != buffer_map.end()) output_buffer_name = *next;
         }
 
+        // Clamp src/dst lengths to each buffer's capacity so a stage that
+        // consumes/produces less than current_size (e.g. RSA input = 32 B
+        // hash) doesn't try to DMA current_size bytes through a tiny buffer.
         if (!input_buffer_name.empty()) {
             auto buffer_it = raw_buffers.find(input_buffer_name);
             if (buffer_it != raw_buffers.end()) {
                 void* buffer_memory = dfg::read_buffer(buffer_it->second);
                 if (buffer_memory) {
+                    size_t buf_size = buffer_map[input_buffer_name]->get_size();
                     sg[i].local.src_addr = buffer_memory;
-                    sg[i].local.src_len = current_size > 0 ? current_size : buffer_map[input_buffer_name]->get_size();
+                    sg[i].local.src_len = current_size > 0 ? std::min(current_size, buf_size) : buf_size;
                 }
             }
         }
@@ -623,8 +629,9 @@ void Dataflow::execute(size_t current_size) {
             if (buffer_it != raw_buffers.end()) {
                 void* buffer_memory = dfg::read_buffer(buffer_it->second);
                 if (buffer_memory) {
+                    size_t buf_size = buffer_map[output_buffer_name]->get_size();
                     sg[i].local.dst_addr = buffer_memory;
-                    sg[i].local.dst_len = current_size > 0 ? current_size : buffer_map[output_buffer_name]->get_size();
+                    sg[i].local.dst_len = current_size > 0 ? std::min(current_size, buf_size) : buf_size;
                 }
             }
         }
@@ -663,12 +670,16 @@ void Dataflow::execute(size_t current_size) {
         }
     }
 
-    // Copy device output back to host buffers.
+    // Copy device output back to host buffers. Clamp per-buffer: writing
+    // current_size into a small intermediate's host_ptr (e.g. 32 B SHA hash)
+    // overflows the heap allocation. Bug surfaces as SIGSEGV at 256 K / 1 MB
+    // inputs, or as silent corruption in the cleanup free() chain.
     for (auto& buffer : buffers) {
         if (buffer->get_internal_buffer()) {
             void* device_memory = dfg::read_buffer(buffer->get_internal_buffer());
             if (device_memory) {
-                size_t transfer_size = current_size > 0 ? current_size : buffer->get_size();
+                size_t buf_size = buffer->get_size();
+                size_t transfer_size = current_size > 0 ? std::min(current_size, buf_size) : buf_size;
                 memcpy(buffer->get_host_ptr(), device_memory, transfer_size);
             }
         }

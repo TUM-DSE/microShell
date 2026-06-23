@@ -1112,6 +1112,8 @@ void DFG::release_resources(Capability* cap) {
 
     stalled.store(true);
 
+    // Quiesce every node (clear completion counters). Must iterate all nodes,
+    // but doesn't touch any per-buffer state.
     for (const auto& node_pair : nodes) {
         auto node = node_pair.second;
         if (!node) continue;
@@ -1130,24 +1132,41 @@ void DFG::release_resources(Capability* cap) {
             std::cerr << "Exception clearing completion for node " << node_id
                       << ": " << e.what() << std::endl;
         }
+    }
 
-        for (auto& buffer_pair : buffers) {
-            auto buffer = buffer_pair.second;
-            if (!buffer) continue;
+    // Free each buffer's device memory EXACTLY ONCE. The previous nested
+    // (nodes × buffers) loop called free_mem on every (node, buffer) pair,
+    // so each buffer was freed N times for N nodes — glibc detected the
+    // second free and aborted with `free(): invalid pointer`. free_mem is
+    // per-thread bookkeeping; any node's thread can release a buffer's
+    // mapping. Pick the first node as the owner for all buffers.
+    if (!nodes.empty() && !buffers.empty()) {
+        auto owner_node = nodes.begin()->second;
+        Capability* owner_cap = nullptr;
+        if (owner_node) {
+            std::string owner_cap_id = owner_node->get_id() + "_cap";
+            owner_cap = find_capability(owner_cap_id, cap);
+        }
 
-            std::string buffer_id = buffer->get_id();
-            std::string buffer_cap_id = buffer_id + "_cap";
-            Capability* buffer_cap = find_capability(buffer_cap_id, cap);
-            if (!buffer_cap) {
-                std::cerr << "Warning: Could not find capability for buffer " << buffer_id << " during cleanup" << std::endl;
-                continue;
-            }
-            try {
-                void* memory = buffer->get_memory(buffer_cap);
-                if (memory) node->free_mem(memory, node_cap);
-            } catch (const std::exception& e) {
-                std::cerr << "Exception freeing memory for buffer " << buffer_id
-                          << ": " << e.what() << std::endl;
+        if (owner_node && owner_cap) {
+            for (auto& buffer_pair : buffers) {
+                auto buffer = buffer_pair.second;
+                if (!buffer) continue;
+
+                std::string buffer_id = buffer->get_id();
+                std::string buffer_cap_id = buffer_id + "_cap";
+                Capability* buffer_cap = find_capability(buffer_cap_id, cap);
+                if (!buffer_cap) {
+                    std::cerr << "Warning: Could not find capability for buffer " << buffer_id << " during cleanup" << std::endl;
+                    continue;
+                }
+                try {
+                    void* memory = buffer->get_memory(buffer_cap);
+                    if (memory) owner_node->free_mem(memory, owner_cap);
+                } catch (const std::exception& e) {
+                    std::cerr << "Exception freeing memory for buffer " << buffer_id
+                              << ": " << e.what() << std::endl;
+                }
             }
         }
     }
