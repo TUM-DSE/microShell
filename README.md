@@ -23,34 +23,23 @@ management, driver and build flow.
 µShell was published at [OSDI '26](https://www.usenix.org/conference/osdi26/presentation/chen-jiyang),
 where it received the Distinguished Artifact Award.
 
-## Motivation
-
-FPGA shells made accelerators multi-tenant, but inside its region each
-accelerator is still a monolith. Two pipelines that both need an FFT each carry
-their own copy, each is placed and routed as a unit for hours, and switching
-between them costs a partial reconfiguration. Split the stages across regions
-instead, and their data has to bounce through the host CPU.
-
-Operating systems answered the same problem with the microkernel: keep the
-trusted core small, split everything else into isolated components, and make
-communication between them fast and explicitly authorised. µShell brings that
-structure to the FPGA. A module is built once and reused by every application
-that needs it; connecting two modules is a register write rather than a new
-bitstream; and a module cannot choose where its output goes or which memory it
-touches — the shell decides, and checks in hardware.
-
 ## Features
 
-- Composable hardware modules, one per vFPGA, reusable across applications
-- Run-time programmable on-chip routing between vFPGAs, with no
-  reconfiguration to change a pipeline
-- Per-vFPGA capability enforcement and a default-deny memory gateway
-- C++ dataflow-graph API with a delegable, revocable capability tree
-- Component-aware scheduling that reuses modules which are already loaded
-- Seven ready-made modules and five composed applications, each with a
-  monolithic variant for comparison
-- Coyote's flow underneath: RTL and HLS user logic, partial reconfiguration,
-  CMake-driven builds, a Linux driver
+- **Composable modules.** One hardware module per vFPGA, built once and reused
+  by every application that needs it.
+- **Run-time composition.** Modules are linked through an on-chip stream
+  switch; a new pipeline is a register write, not a new bitstream.
+- **Isolation in hardware.** A capability check on every vFPGA and a
+  default-deny memory gateway; a module cannot choose where its output goes or
+  which memory it touches.
+- **Dataflow API.** An accelerator is a graph of tasks and buffers in a few
+  lines of C++, with capabilities that can be delegated and revoked.
+- **Component-aware scheduling.** Modules that are already loaded are reused,
+  so fewer reconfigurations.
+- **Ready to run.** Seven modules, five composed applications and pre-built
+  bitstreams for the Alveo U280.
+- **Built on Coyote.** RTL and HLS user logic, partial reconfiguration,
+  CMake-driven builds and a Linux driver.
 
 <p align="center">
 <picture>

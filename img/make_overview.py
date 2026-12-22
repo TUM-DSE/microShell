@@ -19,17 +19,16 @@ THEME = {
 SANS = '"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif'
 HEAD = '"Archivo","Helvetica Neue",Arial,sans-serif'
 
-ALT = ('µShell, drawn as the path of one request. Data from the host enters the stream switch in the µShell layer, '
-       'goes up into a module in its own vFPGA, comes back to the switch and on to the next module, and returns to '
-       'the host only after the last one. Every hop between the switch and a module passes a capability check, and '
-       'a memory gateway checks all DMA. The layer underneath, with the vFPGA regions, MMU, driver and partial '
-       'reconfiguration, comes from Coyote.')
+ALT = ('µShell, drawn as the path of one request. Data from the host passes the memory gateway, enters the stream '
+       'switch, goes up into a module in its own vFPGA, comes back to the switch and on to the next module, and '
+       'returns to the host only after the last one. Every hop between the switch and a module passes a capability '
+       'check. The layer underneath, with the vFPGA regions, MMU and driver, comes from Coyote.')
 
 
 def overview(t):
     o = []
     A = o.append
-    W, H = 930, 428
+    W, H = 930, 400
     A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{ALT}">')
     A('<style>'
       f'text{{font-family:{SANS};fill:{t["ink"]};font-size:15px}}'
@@ -59,44 +58,37 @@ def overview(t):
         A(f'<text x="{x}" y="{y}" text-anchor="{anchor}"{c}>{s}</text>')
 
     X0, X1 = 216, 920                 # bands
-    VY, VH = 10, 126                  # vFPGAs
-    SY, SH = 176, 132                 # µShell
-    TY, TH = 360, 58                  # Coyote base
+    VY, VH = 10, 110                  # vFPGAs
+    SY, SH = 160, 156                 # µShell
+    TY, TH = 332, 58                  # Coyote base
     rect(X0, VY, X1 - X0, VH, 'vb', 12)
     rect(X0, SY, X1 - X0, SH, 'sb', 12)
     rect(X0, TY, X1 - X0, TH, 'stb', 12)
 
     text(X0 + 20, VY + 32, 'vFPGAs', 'h')
     text(X0 + 20, VY + 53, 'one module each', 'm')
-    text(X0 + 20, VY + 71, 'built once, reused', 'm')
-    text(X0 + 20, SY + 30, 'µShell', 'h')
-    text(X0 + 20, SY + 51, 'a new pipeline is', 'm')
-    text(X0 + 20, SY + 69, 'a register write', 'm')
+    text(X0 + 20, SY + 32, 'µShell', 'h')
     text(X0 + 20, TY + 25, 'Coyote base', 'h')
-    text(X0 + 20, TY + 45, 'vFPGA regions · MMU · driver · partial reconfiguration', 'm')
-    text(X1 - 20, TY + 36, 'the foundation µShell builds on', 'm', 'end')
+    text(X0 + 20, TY + 45, 'vFPGA regions · MMU · driver', 'm')
 
     # modules, one column each
-    C = [460, 645, 830]
-    KW, KH, KY = 140, 58, VY + 44
-    for c, name, sub in zip(C, ('Module A', 'Module B', 'Module C'), ('vFPGA 0', 'vFPGA 1', 'vFPGA 2')):
+    C = [470, 650, 830]
+    KW, KH, KY = 130, 46, VY + 40
+    for c, name in zip(C, ('Module A', 'Module B', 'Module C')):
         rect(c - KW / 2, KY, KW, KH, 'card')
-        text(c, KY + KH / 2 - 3, name, 'k', 'middle')
-        text(c, KY + KH / 2 + 16, sub, 'm', 'middle')
+        text(c, KY + KH / 2 + 5.5, name, 'k', 'middle')
 
     # the stream switch: one wide card under all modules
-    WX0, WX1 = C[0] - 86, C[2] + 70
-    WY, WH = SY + 34, 60
+    WX0, WX1 = C[0] - 80, C[2] + 70
+    WY, WH = SY + 30, 62
     rect(WX0, WY, WX1 - WX0, WH, 'card')
-    text((C[0] + C[1]) / 2, WY + 25, 'Stream switch', 'k', 'middle')
-    text((C[1] + C[2]) / 2, WY + 25, 'run-time routes', 'm', 'middle')
-    text(WX0, WY + WH + 23, 'Memory gateway: every DMA request checked for bounds and rights', 'm')
-    py = WY + 42                      # the lane the request runs in
+    text((C[0] + C[1]) / 2, WY + 26, 'Stream switch', 'k', 'middle')
+    py = WY + 44                      # the lane the request goes in on
+    yr = py + 52                      # and the one it returns on
 
     # the host
-    yb = SY + SH + 26
     EX, EW = 10, 194
-    EY, EH = py - 58, yb - py + 104
+    EY, EH = py - 58, yr - py + 104
     rect(EX, EY, EW, EH, 'card', 10)
     rect(EX + 14, EY + 16, 42, 42, 'icon', 7)
     gx, gy = EX + 22, EY + 37
@@ -112,19 +104,30 @@ def overview(t):
     text(EX + 66, EY + EH - 22, 'host memory', 'm')
 
     # the request: one line, one arrowhead where it returns to the host
-    d, top = 24, KY + KH
+    d, top = 22, KY + KH
     p = f'M{EX + EW},{py} H{C[0] - d} V{top}'
     for a, b in ((0, 1), (1, 2)):
         p += f' M{C[a] + d},{top} V{py} H{C[b] - d} V{top}'
     A(f'<path d="{p}" class="sig"/>')
-    A(f'<path d="M{C[2] + d},{top} V{yb} H{EX + EW + 6}" class="sig" marker-end="url(#ah)"/>')
-    text((C[0] + C[1]) / 2, yb - 9, 'module to module on the chip, no host in between', 'sig-t', 'middle')
+    A(f'<path d="M{C[2] + d},{top} V{yr} H{EX + EW + 6}" class="sig" marker-end="url(#ah)"/>')
+    text((C[1] + C[2]) / 2 - 20, yr - 10, 'no host between modules', 'sig-t', 'middle')
+
+    # the memory gateway: everything to and from host memory passes it
+    GX, GW = X0 + 20, 118
+    rect(GX, py - 18, GW, yr - py + 36, 'card')
+    text(GX + GW / 2, (py + yr) / 2 - 3, 'Memory', 'k', 'middle')
+    text(GX + GW / 2, (py + yr) / 2 + 15, 'gateway', 'k', 'middle')
+    for y in (py, yr):
+        A(f'<path d="M{GX},{y} H{GX + GW}" class="sig" opacity="0.28"/>')
 
     # every hop between the switch and a module passes a capability check
-    PW, PH, PYc = 132, 24, (VY + VH + SY) / 2
+    PW, PH, PYc = 64, 24, (VY + VH + SY) / 2
+    text(X0 + 20, PYc + 5, 'capability check', 'pt')
     for c in C:
         rect(c - PW / 2, PYc - PH / 2, PW, PH, 'pill', 12)
-        text(c, PYc + 4.5, 'capability check', 'pt', 'middle')
+        lx, ly = c - 5.5, PYc - 2.5
+        A(f'<rect x="{lx}" y="{ly}" width="11" height="8.5" rx="1.8" fill="{t["s_line"]}"/>'
+          f'<path d="M{lx + 2.5},{ly} v-2.6 a3,3 0 0 1 6,0 v2.6" fill="none" stroke="{t["s_line"]}" stroke-width="1.7"/>')
 
     A('</svg>')
     return '\n'.join(o)
