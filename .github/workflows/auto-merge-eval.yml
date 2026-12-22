@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - master
-      - master-clean
     paths:
       - 'evaluation/**'
 
@@ -23,22 +22,10 @@ jobs:
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
 
-      - name: Determine target branch
-        id: target
-        run: |
-          # master-clean syncs into baseline-clean; master syncs into baseline.
-          src="${GITHUB_REF##refs/heads/}"
-          if [ "$src" = "master-clean" ]; then
-            echo "target=baseline-clean" >> "$GITHUB_OUTPUT"
-          else
-            echo "target=baseline" >> "$GITHUB_OUTPUT"
-          fi
-          echo "source=$src" >> "$GITHUB_OUTPUT"
-
       - name: Merge evaluation directory
         env:
-          SRC: ${{ steps.target.outputs.source }}
-          DST: ${{ steps.target.outputs.target }}
+          SRC: master
+          DST: baseline
         run: |
           git fetch origin "$DST"
           git checkout "$DST"
