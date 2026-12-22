@@ -240,9 +240,15 @@ corresponding third-party license text is reproduced in `LICENSE.md`.
 
 ```bibtex
 @inproceedings{ushell,
-  title  = {{µShell}: A Microkernel-based FPGA Shell Architecture},
-  author = {TBD},
-  year   = {TBD},
-  note   = {Citation pending publication.}
+    author = {Jiyang Chen and Anubhav Panda and Harshavardhan Unnibhavi and Atsushi Koshiba and Pramod Bhatotia},
+    title = {{µShell}: A Microkernel-based {FPGA} Shell Architecture},
+    booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+    year = {2026},
+    isbn = {978-1-939133-55-7},
+    address = {Seattle, WA},
+    pages = {2103--2126},
+    url = {https://www.usenix.org/conference/osdi26/presentation/chen-jiyang},
+    publisher = {USENIX Association},
+    month = jul
 }
 ```
