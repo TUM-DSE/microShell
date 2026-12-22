@@ -13,4 +13,3 @@ This is not the case in Enzian where measurements are actually measuring the cor
 ## TODO
 
 * Poll on writeback
-* Printout results
