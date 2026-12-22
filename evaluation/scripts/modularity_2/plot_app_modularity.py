@@ -15,6 +15,8 @@ plt.rcParams['axes.labelsize'] = LABEL_SIZE
 plt.rcParams['xtick.labelsize'] = TICK_SIZE
 plt.rcParams['ytick.labelsize'] = TICK_SIZE
 plt.rcParams['legend.fontsize'] = LEGEND_SIZE
+plt.rcParams['pdf.fonttype'] = 42
+plt.rcParams['ps.fonttype'] = 42
 
 # ===== COLOR SETUP =====
 palette = sns.color_palette("pastel")
@@ -131,6 +133,8 @@ plt.tight_layout()
 plt.margins(x=0.015, y=0.0, tight=True)
 
 # Save figure
-plt.savefig("../../plots/modularity_2/application_modularity_analysis.pdf", bbox_inches='tight')
-plt.savefig("../../plots/modularity_2/application_modularity_analysis.png", dpi=300, bbox_inches='tight')
+plt.savefig("../plots/modularity_2/application_modularity_analysis.pdf", bbox_inches='tight')
+plt.savefig("../plots/modularity_2/application_modularity_analysis.png", dpi=300, bbox_inches='tight')
+print("Figures generated at ../plots/modularity_2/application_modularity_analysis.png and ../plots/modularity_2/application_modularity_analysis.pdf")
+
 # plt.show()
