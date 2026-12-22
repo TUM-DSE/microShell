@@ -1,78 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
-<defs><marker id="a" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#f0883e"/></marker>
-<marker id="g" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#9198a1"/></marker></defs>
-<rect x="40" y="18" width="880" height="122" rx="14" fill="#151b23" stroke="#3d444d" stroke-width="1.5" />
-<text x="64" y="44" font-size="11.5" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="1.6">HOST</text>
-<text x="110" y="44" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" >dataflow graph, a few lines of C++</text>
-<rect x="70" y="70" width="100" height="42" rx="21" fill="#0d1117" stroke="#3d444d" stroke-width="1.5" />
-<text x="120.0" y="96" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" >input</text>
-<rect x="280" y="70" width="120" height="42" rx="9" fill="#1f6feb" stroke="#1f6feb" stroke-width="1.5" />
-<text x="340.0" y="97" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" >sha256</text>
-<rect x="520" y="70" width="120" height="42" rx="9" fill="#1f6feb" stroke="#1f6feb" stroke-width="1.5" />
-<text x="580.0" y="97" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" >rsa</text>
-<rect x="770" y="70" width="120" height="42" rx="21" fill="#0d1117" stroke="#3d444d" stroke-width="1.5" />
-<text x="830.0" y="96" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" >signature</text>
-<line x1="178" y1="91" x2="271" y2="91" stroke="#9198a1" stroke-width="1.6" marker-end="url(#g)"/>
-<line x1="408" y1="91" x2="511" y2="91" stroke="#9198a1" stroke-width="1.6" marker-end="url(#g)"/>
-<line x1="648" y1="91" x2="761" y2="91" stroke="#9198a1" stroke-width="1.6" marker-end="url(#g)"/>
-<line x1="40" y1="164" x2="920" y2="164" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="5 6"/>
-<rect x="440" y="154" width="80" height="20" fill="#0d1117"/>
-<text x="480" y="168.5" font-size="11.5" font-weight="700" fill="#9198a1" text-anchor="middle" letter-spacing="1.6">PCIe</text>
-<rect x="40" y="188" width="880" height="334" rx="14" fill="#151b23" stroke="#3d444d" stroke-width="1.5" />
-<text x="140" y="214" font-size="11.5" font-weight="700" fill="#9198a1" text-anchor="start" letter-spacing="1.6">FPGA · µSHELL</text>
-<rect x="80" y="230" width="800" height="64" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5" />
-<text x="480" y="254" font-size="16" font-weight="700" fill="#f0f6fc" text-anchor="middle" >On-chip stream switch</text>
-<line x1="100" y1="276" x2="860" y2="276" stroke="#3d444d" stroke-width="6" stroke-linecap="round"/>
-<rect x="95" y="314" width="170" height="102" rx="10" fill="#1f6feb" stroke="#1f6feb" stroke-width="1.5" />
-<rect x="103" y="322" width="154" height="24" rx="6" fill="#0d1117" opacity="0.16" />
-<rect x="112" y="331.5" width="11" height="8.5" rx="1.8" fill="#ffffff"/><path d="M114.5,331.5 v-2.6 a3,3 0 0 1 6,0 v2.6" fill="none" stroke="#ffffff" stroke-width="1.7"/>
-<text x="130" y="338.5" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start" >capability check</text>
-<text x="180" y="372" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle" opacity="0.85">vFPGA 0</text>
-<text x="180" y="398" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle" >sha256</text>
-<line x1="180" y1="419" x2="180" y2="447" stroke="#9198a1" stroke-width="1.5" marker-end="url(#g)" marker-start="url(#g)"/>
-<rect x="295" y="314" width="170" height="102" rx="10" fill="#1f6feb" stroke="#1f6feb" stroke-width="1.5" />
-<rect x="303" y="322" width="154" height="24" rx="6" fill="#0d1117" opacity="0.16" />
-<rect x="312" y="331.5" width="11" height="8.5" rx="1.8" fill="#ffffff"/><path d="M314.5,331.5 v-2.6 a3,3 0 0 1 6,0 v2.6" fill="none" stroke="#ffffff" stroke-width="1.7"/>
-<text x="330" y="338.5" font-size="12" font-weight="400" fill="#ffffff" text-anchor="start" >capability check</text>
-<text x="380" y="372" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle" opacity="0.85">vFPGA 1</text>
-<text x="380" y="398" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle" >rsa</text>
-<line x1="380" y1="419" x2="380" y2="447" stroke="#9198a1" stroke-width="1.5" marker-end="url(#g)" marker-start="url(#g)"/>
-<line x1="540" y1="279" x2="540" y2="312" stroke="#3d444d" stroke-width="3" stroke-linecap="round"/>
-<line x1="620" y1="279" x2="620" y2="312" stroke="#3d444d" stroke-width="3" stroke-linecap="round"/>
-<rect x="495" y="314" width="170" height="102" rx="10" fill="#10233f" stroke="#388bfd" stroke-width="1.5" />
-<rect x="503" y="322" width="154" height="24" rx="6" fill="#0d1117" opacity="1" stroke="#388bfd" stroke-width="1" />
-<rect x="512" y="331.5" width="11" height="8.5" rx="1.8" fill="#79c0ff"/><path d="M514.5,331.5 v-2.6 a3,3 0 0 1 6,0 v2.6" fill="none" stroke="#79c0ff" stroke-width="1.7"/>
-<text x="530" y="338.5" font-size="12" font-weight="400" fill="#79c0ff" text-anchor="start" >capability check</text>
-<text x="580" y="372" font-size="12" font-weight="400" fill="#79c0ff" text-anchor="middle" opacity="0.85">vFPGA 2</text>
-<text x="580" y="398" font-size="19" font-weight="700" fill="#79c0ff" text-anchor="middle" >fft</text>
-<line x1="580" y1="419" x2="580" y2="447" stroke="#9198a1" stroke-width="1.5" marker-end="url(#g)" marker-start="url(#g)"/>
-<line x1="740" y1="279" x2="740" y2="312" stroke="#3d444d" stroke-width="3" stroke-linecap="round"/>
-<line x1="820" y1="279" x2="820" y2="312" stroke="#3d444d" stroke-width="3" stroke-linecap="round"/>
-<rect x="695" y="314" width="170" height="102" rx="10" fill="#0d1117" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="5 4"/>
-<rect x="703" y="322" width="154" height="24" rx="6" fill="#0d1117" opacity="1" stroke="#3d444d" stroke-width="1" />
-<rect x="712" y="331.5" width="11" height="8.5" rx="1.8" fill="#9198a1"/><path d="M714.5,331.5 v-2.6 a3,3 0 0 1 6,0 v2.6" fill="none" stroke="#9198a1" stroke-width="1.7"/>
-<text x="730" y="338.5" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start" >capability check</text>
-<text x="780" y="372" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" opacity="0.85">vFPGA 3</text>
-<text x="780" y="398" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle" >free</text>
-<line x1="780" y1="419" x2="780" y2="447" stroke="#9198a1" stroke-width="1.5" marker-end="url(#g)" marker-start="url(#g)"/>
-<text x="592" y="437" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start" >loaded, idle</text>
-<rect x="80" y="450" width="800" height="50" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5" />
-<text x="104" y="481" font-size="16" font-weight="700" fill="#f0f6fc" text-anchor="start" >Memory gateway</text>
-<text x="244" y="481" font-size="13.5" font-weight="400" fill="#9198a1" text-anchor="start" >default-deny: base, bound and rights per vFPGA</text>
-<rect x="770" y="459" width="96" height="32" rx="8" fill="#151b23" stroke="#3d444d" stroke-width="1.2" />
-<text x="818" y="480" font-size="12.5" font-weight="700" fill="#9198a1" text-anchor="middle" >MMU · TLB</text>
-<line x1="742" y1="475" x2="766" y2="475" stroke="#9198a1" stroke-width="1.5" marker-end="url(#g)"/>
-<path d="M120,114 V268 Q120,276 128,276 H132 Q140,276 140,284 V312" fill="none" stroke="#f0883e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M220,314 V284 Q220,276 228,276 H332 Q340,276 340,284 V312" fill="none" stroke="#f0883e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
-<path d="M420,314 V284 Q420,276 428,276 H832 Q840,276 840,268 V116" fill="none" stroke="#f0883e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a)"/>
-<circle cx="140" cy="276" r="5.5" fill="#0d1117" stroke="#f0883e" stroke-width="2.5"/>
-<circle cx="220" cy="276" r="5.5" fill="#0d1117" stroke="#f0883e" stroke-width="2.5"/>
-<circle cx="340" cy="276" r="5.5" fill="#0d1117" stroke="#f0883e" stroke-width="2.5"/>
-<circle cx="420" cy="276" r="5.5" fill="#0d1117" stroke="#f0883e" stroke-width="2.5"/>
-<circle cx="540" cy="276" r="5" fill="#0d1117" stroke="#9198a1" stroke-width="2"/>
-<circle cx="620" cy="276" r="5" fill="#0d1117" stroke="#9198a1" stroke-width="2"/>
-<circle cx="740" cy="276" r="5" fill="#0d1117" stroke="#9198a1" stroke-width="2"/>
-<circle cx="820" cy="276" r="5" fill="#0d1117" stroke="#9198a1" stroke-width="2"/>
-<line x1="700" y1="214" x2="728" y2="214" stroke="#f0883e" stroke-width="3.2" stroke-linecap="round"/>
-<text x="736" y="218" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start" >one request, no host round-trip</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 428" role="img" aria-label="µShell, drawn as the path of one request. Data from the host enters the stream switch in the µShell layer, goes up into a module in its own vFPGA, comes back to the switch and on to the next module, and returns to the host only after the last one. Every hop between the switch and a module passes a capability check, and a memory gateway checks all DMA. The layer underneath, with the vFPGA regions, MMU, driver and partial reconfiguration, comes from Coyote.">
+<style>text{font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#e4eaee;font-size:15px}.h{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:19px}.k{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:16px}.m{fill:#93a1ad;font-size:14px}.sig-t{fill:#f07fa8;font-size:14px;font-weight:600}.card{fill:#1a2229;stroke:#34414c;stroke-width:1.2}.vb{fill:#15302f;stroke:#4cc2bd;stroke-width:1.3}.sb{fill:#33241a;stroke:#f0a160;stroke-width:1.3}.stb{fill:#2a2138;stroke:#b98bf0;stroke-width:1.3}.sig{fill:none;stroke:#f07fa8;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.pill{fill:#1a2229;stroke:#f0a160;stroke-width:1.2}.pt{font-size:13px;font-weight:600;fill:#f0a160}.icon{fill:#11171c;stroke:#34414c;stroke-width:1.1}.g{fill:none;stroke:#f07fa8;stroke-width:2.2;stroke-linecap:round}.gd{fill:#f07fa8}.bar{fill:#93a1ad}</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f07fa8"/></marker></defs>
+<rect x="216" y="10" width="704" height="126" rx="12" class="vb"/>
+<rect x="216" y="176" width="704" height="132" rx="12" class="sb"/>
+<rect x="216" y="360" width="704" height="58" rx="12" class="stb"/>
+<text x="236" y="42" text-anchor="start" class="h">vFPGAs</text>
+<text x="236" y="63" text-anchor="start" class="m">one module each</text>
+<text x="236" y="81" text-anchor="start" class="m">built once, reused</text>
+<text x="236" y="206" text-anchor="start" class="h">µShell</text>
+<text x="236" y="227" text-anchor="start" class="m">a new pipeline is</text>
+<text x="236" y="245" text-anchor="start" class="m">a register write</text>
+<text x="236" y="385" text-anchor="start" class="h">Coyote base</text>
+<text x="236" y="405" text-anchor="start" class="m">vFPGA regions · MMU · driver · partial reconfiguration</text>
+<text x="900" y="396" text-anchor="end" class="m">the foundation µShell builds on</text>
+<rect x="390.0" y="54" width="140" height="58" rx="8" class="card"/>
+<text x="460" y="80.0" text-anchor="middle" class="k">Module A</text>
+<text x="460" y="99.0" text-anchor="middle" class="m">vFPGA 0</text>
+<rect x="575.0" y="54" width="140" height="58" rx="8" class="card"/>
+<text x="645" y="80.0" text-anchor="middle" class="k">Module B</text>
+<text x="645" y="99.0" text-anchor="middle" class="m">vFPGA 1</text>
+<rect x="760.0" y="54" width="140" height="58" rx="8" class="card"/>
+<text x="830" y="80.0" text-anchor="middle" class="k">Module C</text>
+<text x="830" y="99.0" text-anchor="middle" class="m">vFPGA 2</text>
+<rect x="374" y="210" width="526" height="60" rx="8" class="card"/>
+<text x="552.5" y="235" text-anchor="middle" class="k">Stream switch</text>
+<text x="737.5" y="235" text-anchor="middle" class="m">run-time routes</text>
+<text x="374" y="293" text-anchor="start" class="m">Memory gateway: every DMA request checked for bounds and rights</text>
+<rect x="10" y="194" width="194" height="186" rx="10" class="card"/>
+<rect x="24" y="210" width="42" height="42" rx="7" class="icon"/>
+<path d="M32,231 L45,222 L58,231 M32,231 L45,240 L58,231" class="g"/>
+<circle cx="32" cy="231" r="3.6" class="gd"/>
+<circle cx="45" cy="222" r="3.6" class="gd"/>
+<circle cx="45" cy="240" r="3.6" class="gd"/>
+<circle cx="58" cy="231" r="3.6" class="gd"/>
+<text x="76" y="228" text-anchor="start" class="k">Host</text>
+<text x="76" y="246" text-anchor="start" class="m">dataflow graph</text>
+<rect x="24" y="322" width="42" height="42" rx="7" class="icon"/>
+<rect x="33" y="332" width="24" height="5" rx="2.5" class="bar"/>
+<rect x="33" y="341" width="24" height="5" rx="2.5" class="bar"/>
+<rect x="33" y="350" width="24" height="5" rx="2.5" class="bar"/>
+<text x="76" y="340" text-anchor="start" class="k">Buffers</text>
+<text x="76" y="358" text-anchor="start" class="m">host memory</text>
+<path d="M204,252 H436 V112 M484,112 V252 H621 V112 M669,112 V252 H806 V112" class="sig"/>
+<path d="M854,112 V334 H210" class="sig" marker-end="url(#ah)"/>
+<text x="552.5" y="325" text-anchor="middle" class="sig-t">module to module on the chip, no host in between</text>
+<rect x="394.0" y="144.0" width="132" height="24" rx="12" class="pill"/>
+<text x="460" y="160.5" text-anchor="middle" class="pt">capability check</text>
+<rect x="579.0" y="144.0" width="132" height="24" rx="12" class="pill"/>
+<text x="645" y="160.5" text-anchor="middle" class="pt">capability check</text>
+<rect x="764.0" y="144.0" width="132" height="24" rx="12" class="pill"/>
+<text x="830" y="160.5" text-anchor="middle" class="pt">capability check</text>
 </svg>

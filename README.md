@@ -2,11 +2,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/ushell_logo_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="img/ushell_logo_light.svg">
-  <img src="img/ushell_logo_light.svg" width="380">
+  <img src="img/ushell_logo_light.svg" alt="µShell" width="340">
 </picture>
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
+[![Paper: OSDI '26](https://img.shields.io/badge/Paper-OSDI%20'26-b45c12.svg)](https://www.usenix.org/conference/osdi26/presentation/chen-jiyang)
 
 # _A microkernel for FPGAs_
 
@@ -18,6 +19,9 @@ end-to-end accelerators at run time. µShell is a spin-off of
 [Coyote](https://github.com/fpgasystems/Coyote), the FPGA operating system
 from the Systems Group at ETH Zurich, and builds on its vFPGAs, memory
 management, driver and build flow.
+
+µShell was published at [OSDI '26](https://www.usenix.org/conference/osdi26/presentation/chen-jiyang),
+where it received the Distinguished Artifact Award.
 
 ## Motivation
 
@@ -52,7 +56,7 @@ touches — the shell decides, and checks in hardware.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/ushell_ov_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="img/ushell_ov_light.svg">
-  <img src="img/ushell_ov_light.svg" width="760">
+  <img src="img/ushell_ov_light.svg" alt="µShell as the path of one request: data from the host enters the stream switch, passes through one module per vFPGA with a capability check on every hop, and returns to the host only after the last module. The layer underneath comes from Coyote." width="860">
 </picture>
 </p>
 
@@ -108,8 +112,24 @@ requests against `master`.
 
 # Citation
 
-A paper describing µShell is in preparation; a reference will be added here
-once it is available. As µShell builds on Coyote, please also cite:
+If you use µShell, please cite:
+
+```bibtex
+@inproceedings{ushell,
+    author = {Jiyang Chen and Anubhav Panda and Harshavardhan Unnibhavi and Atsushi Koshiba and Pramod Bhatotia},
+    title = {{µShell}: A Microkernel-based {FPGA} Shell Architecture},
+    booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+    year = {2026},
+    isbn = {978-1-939133-55-7},
+    address = {Seattle, WA},
+    pages = {2103--2126},
+    url = {https://www.usenix.org/conference/osdi26/presentation/chen-jiyang},
+    publisher = {USENIX Association},
+    month = jul
+}
+```
+
+µShell builds on Coyote; if you use it, please also cite:
 
 ```bibtex
 @inproceedings{coyote_v2,

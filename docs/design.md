@@ -4,7 +4,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/ushell_ov_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../img/ushell_ov_light.svg">
-  <img src="../img/ushell_ov_light.svg" width="760">
+  <img src="../img/ushell_ov_light.svg" alt="µShell as the path of one request: data from the host enters the stream switch, passes through one module per vFPGA with a capability check on every hop, and returns to the host only after the last module. The layer underneath comes from Coyote." width="860">
 </picture>
 </p>
 
