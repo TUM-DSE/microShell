@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 130" width="470" height="130" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+<rect x="12" y="16" width="44" height="44" rx="9" fill="#0969da" opacity="1"/>
+<rect x="66" y="16" width="44" height="44" rx="9" fill="#0969da" opacity="0.55"/>
+<rect x="12" y="70" width="44" height="44" rx="9" fill="#0969da" opacity="0.55"/>
+<rect x="66" y="70" width="44" height="44" rx="9" fill="#e36209" opacity="1"/>
+<path d="M34.0,38.0 L88.0,92.0" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="34.0" cy="38.0" r="7" fill="#ffffff"/>
+<circle cx="88.0" cy="92.0" r="7" fill="#ffffff"/>
+<text x="136" y="96" font-size="88" font-weight="700" fill="#1f2328" letter-spacing="-2"><tspan fill="#e36209">µ</tspan>Shell</text>
+</svg>
