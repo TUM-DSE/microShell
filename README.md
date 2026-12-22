@@ -1,186 +1,240 @@
-# µShell — baseline (stock Coyote shell)
+# µShell baseline (Coyote v2)
 
-This is the **baseline** branch of the µShell artifact: the same five
-end-to-end applications (audio processing, digital signature, secure storage,
-signed compression, speech recognition) ported to run on an unmodified
-[Coyote](https://github.com/fpgasystems/Coyote) FPGA shell. It is the
-comparison point used in the µShell paper.
+This is the `baseline` branch of the µShell repository. It contains the
+comparison baseline used to evaluate µShell: the same five end-to-end
+applications (audio processing, digital signature, secure storage, signed
+compression, speech recognition) written against an essentially unmodified
+[Coyote](https://github.com/fpgasystems/Coyote) v2 FPGA shell.
 
-The µShell side of the comparison — the microkernel-style shell with the DFG
-runtime, the modular vFPGA composition, and the evaluation pipeline — lives at
-[TUM-DSE/microShell, branch `master`](https://github.com/TUM-DSE/microShell).
-The full reproduction flow (which calls into this repo for the baseline data
-points) is documented in
-[`REPRODUCE.md` on the master branch](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md).
+µShell itself is on the
+[`master` branch](https://github.com/TUM-DSE/microShell/tree/master) of
+[TUM-DSE/microShell](https://github.com/TUM-DSE/microShell). The full
+evaluation flow, including the steps that use this branch for the baseline
+data points, is described in
+[`REPRODUCE.md`](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md)
+on `master`.
 
-This repo is intentionally minimal: it ships only what's needed to build and
-run the baseline applications. Evaluation scripts, plot generation, and
-aggregated data live in the µShell repo.
+## What is here
 
-## Prerequisites
+### Applications
 
-### Hardware
+Each application exists as a hardware design under `examples_hw/apps/` and a
+host program under `examples_sw/apps/`. The name in the first column is the
+value passed to `-DEXAMPLE=` for both the hardware and the software build.
 
-- AMD EPYC 7413 CPU × 2
-- Xilinx Alveo U280 FPGA × 2
-- 100 GbE FPGA-attached NIC
-- Bitstream generation (Vivado) and FPGA tests can run on the same host or be
-  split across a build host and an FPGA host.
+| `EXAMPLE` | Short alias | Description |
+|---|---|---|
+| `audio_processing` | `audio_direct` | FFT, quantize and RLE composed in one vFPGA |
+| `digital_signature` | `digital_direct` | SHA-256 and RSA composed in one vFPGA |
+| `secure_storage` | `secure_direct` | RLE and AES-CTR composed in one vFPGA |
+| `signed_compression` | `signed_direct` | RLE and RSA composed in one vFPGA |
+| `speech_recognition` | `speech_direct` | FFT and SVM composed in one vFPGA |
+| `audio_processing_cpusync` | `audio_cpu` | FFT, quantize, RLE on three vFPGAs; the host CPU copies data between stages |
+| `digital_signature_cpusync` | `digital_cpu` | SHA-256, RSA on two vFPGAs, CPU in between |
+| `secure_storage_cpusync` | `secure_cpu` | RLE, AES-CTR on two vFPGAs, CPU in between |
+| `signed_compression_cpusync` | `signed_cpu` | RLE, RSA on two vFPGAs, CPU in between |
+| `speech_recognition_cpusync` | `speech_cpu` | FFT, SVM on two vFPGAs, CPU in between |
 
-### Software
+Further targets:
 
-- Linux 6.9.0-rc7 / NixOS 23.11
-- [Nix](https://nixos.org/download.html) — `shell.nix` (host build/run),
-  `xilinx-shell` (Vivado toolchain)
-- Vivado 2022.x
+- Single modules (hardware and software): `aes_ctr`, `fft`, `quantize`, `rle`,
+  `rsa`, `sha256`, `svm`. Sources are in `examples_hw/apps/modules/` and
+  `examples_sw/apps/modules/`.
+- `perf_fpga` (hardware and software): FPGA-initiated read/write benchmark.
+- `perf_local` (software only): CPU-initiated read/write benchmark. Its
+  hardware design `examples_hw/apps/perf_local` has no `EXAMPLE` target of its
+  own; it is the vFPGA loaded by the hardware-only targets `static`, `1vfpga`,
+  `2vfpga`, `4vfpga` and `8vfpga`.
+- `resource_usage` (hardware only): all seven modules on separate vFPGAs in
+  one shell, used for utilization reports.
 
-## Getting started
+The authoritative lists are [examples_hw/CMakeLists.txt](examples_hw/CMakeLists.txt)
+and [examples_sw/CMakeLists.txt](examples_sw/CMakeLists.txt).
 
-A "hello world"-equivalent run using `perf_local`.
+### Pre-built bitstreams
 
-### 1. Clone the repository
+[`bitstreams/`](bitstreams/) holds pre-built U280 bitstreams (`.bit`) and
+their debug probe files (`.ltx`) for the five applications, in a flat
+directory:
+
+| File stem | Built from |
+|---|---|
+| `audio_direct_top`, `digital_direct_top`, `secure_direct_top`, `signed_direct_top`, `speech_direct_top` | the composed targets (`audio_processing`, ...) |
+| `audio_cpu_top`, `digital_cpu_top`, `secure_cpu_top`, `signed_cpu_top`, `speech_cpu_top` | the `_cpusync` targets |
+| `audio_coyote_top`, `digital_coyote_top`, `secure_coyote_top`, `signed_coyote_top`, `speech_coyote_top` | copies of the corresponding `*_direct_top` files (byte-identical), under the name used by the end-to-end comparison scripts |
+
+There are no pre-built bitstreams for the single modules, `perf_fpga`,
+`static`, the `<n>vfpga` targets or `resource_usage`; these have to be built
+from source.
+
+### Repository layout
+
+```
+examples_hw/
+├── CMakeLists.txt        # hardware EXAMPLE targets
+└── apps/                 # vFPGA designs: five applications, modules/, perf_fpga, perf_local
+examples_sw/
+├── CMakeLists.txt        # software EXAMPLE targets
+└── apps/                 # host programs: five applications, their _cpusync variants, modules/, perf_fpga, perf_local
+sw/                       # Coyote host library (cThread, cSched, cRnfg, ...) and sw/util/hot_reset.sh
+driver/                   # Coyote Linux kernel driver (coyote_drv)
+hw/                       # Coyote shell HDL, IP, constraints, static checkpoints
+cmake/, scripts/          # Coyote build flow (CMake modules, Vivado Tcl templates)
+bitstreams/               # pre-built bitstreams, see above
+evaluation/               # evaluation scripts, data and plots; overwritten from the master branch by a GitHub workflow, do not edit here
+program_fpga.sh           # program a bitstream from bitstreams/ and load the driver
+run_vivado.sh, auto_fpga.tcl   # helpers called by program_fpga.sh
+shell.nix                 # Nix environment for host-side builds
+```
+
+## Requirements
+
+- A Xilinx Alveo U280. The pre-built bitstreams and the commands below target
+  this card (`-DFDEV_NAME=u280`).
+- Linux with kernel headers for the running kernel, to build the driver.
+- [Nix](https://nixos.org/download.html). `shell.nix` provides the host-side
+  build environment (cmake, boost, ...).
+- Vivado and Vitis HLS for building bitstreams, and Vivado (hardware manager)
+  for programming over JTAG. `program_fpga.sh` and the commands below start
+  Vivado through a wrapper command named `xilinx-shell`, which is not part of
+  this repository; it has to exist on the host and put `vivado` on the `PATH`.
+
+The evaluation in the paper was run on a host with two AMD EPYC 7413 CPUs,
+Linux 6.9.0-rc7 (NixOS 23.11) and Vivado 2022.x.
+
+## Build and run
+
+The steps below use `audio_processing` and its pre-built bitstream. The other
+applications work the same way with the names from the tables above.
+
+### 1. Clone
 
 ```bash
-git clone -b baseline git@github.com:TUM-DSE/microShell.git microShell-baseline
+git clone -b baseline https://github.com/TUM-DSE/microShell.git microShell-baseline
 cd microShell-baseline
 ```
 
-### 2. Build the FPGA driver
+The `hw/services/network` submodule is only needed for builds with networking
+enabled, which none of the `EXAMPLE` targets in this branch use.
+
+### 2. Build the driver
 
 ```bash
-nix-shell -p gcc14 gnumake
 cd driver
-make KERNELDIR=$(nix-build -E '(import <nixpkgs> {}).linuxPackages_6_8.kernel.dev' --no-out-link)/lib/modules/*/build M=$(pwd)
+make
+cd ..
 ```
 
-A pre-compiled driver is also shipped with this repo if you want to skip the
-build.
+This builds `driver/coyote_drv.ko` against the running kernel
+(`/lib/modules/$(uname -r)/build`). If the kernel build tree is elsewhere, as
+on NixOS, pass it explicitly:
 
-### 3. Compile perf_local
+```bash
+make KERNELDIR=/path/to/kernel/build
+```
+
+No pre-compiled driver is included; `program_fpga.sh` expects
+`driver/coyote_drv.ko` to exist.
+
+### 3. Build the host program
 
 ```bash
 nix-shell shell.nix
-cd examples_sw && mkdir build_perf_local && cd build_perf_local
-cmake ../ -DEXAMPLE=perf_local
+cd examples_sw && mkdir build_audio_processing && cd build_audio_processing
+cmake ../ -DEXAMPLE=audio_processing
 make
+exit
 ```
 
-### 4. Program the FPGA and run the test
+The executable is always called `test` and is placed in
+`examples_sw/build_audio_processing/bin/`.
 
-`perf_local` is shipped as a pre-built bitstream under
-[`bitstreams/perf_local/`](bitstreams/perf_local/). Stage it and program:
+### 4. Program the FPGA
+
+`program_fpga.sh` takes the bitstream file stem, i.e. the file name in
+`bitstreams/` without the `.bit` extension, and must be run from the
+repository root:
 
 ```bash
-cp bitstreams/perf_local/cyt_top.bit bitstreams/cyt_top.bit
-sudo bash ./program_fpga.sh cyt_top
-sudo sysctl -w vm.nr_hugepages=1024
-
-cd examples_sw/build_perf_local/bin
-./test
+sudo bash ./program_fpga.sh audio_direct_top
 ```
 
-## Building from source
+The script unloads `coyote_drv`, programs `bitstreams/<stem>.bit` over JTAG
+(using `bitstreams/<stem>.ltx` if present), hot-resets the PCIe device,
+loads `driver/coyote_drv.ko` and sets `vm.nr_hugepages=1024`. The PCI address
+of the FPGA is hard-coded as `e1:00.0` in `program_fpga.sh`; change both
+occurrences if your card is at a different address (see `lspci`).
 
-### Hardware bitstreams
+### 5. Run
+
+```bash
+cd examples_sw/build_audio_processing/bin
+sudo ./test                 # default size
+sudo ./test -s 1048576      # explicit size
+```
+
+All application and module programs accept `-s <size>`; most also accept
+`-r <reps>`. The size constraints differ per program (for example a multiple
+of 32 or 64); see the option list at the top of `main()` in the respective
+`examples_sw/apps/.../main.cpp`. For a `_cpusync` program, program the
+matching `*_cpu_top` bitstream first.
+
+## Building bitstreams from source
 
 ```bash
 xilinx-shell
 cd examples_hw && mkdir build_<example> && cd build_<example>
 cmake ../ -DEXAMPLE=<name> -DFDEV_NAME=u280
 make project
-make bitgen     # 3–4 h on U280
+make bitgen
 ```
 
-`EXAMPLE` targets — see [examples_hw/CMakeLists.txt](examples_hw/CMakeLists.txt):
-
-- Composed apps: `audio_processing`, `digital_signature`, `secure_storage`, `signed_compression`, `speech_recognition`
-- Single modules: `aes_ctr`, `fft`, `quantize`, `rle`, `rsa`, `sha256`, `svm`
-- Scalability sweep: `1vfpga`, `2vfpga`, `4vfpga`, `8vfpga`
-- Other: `perf_local`, `perf_fpga`, `static`
-
-This branch does **not** include the `_monolithic` variants; those exist only
-on the µShell side as the single-binary point of comparison.
-
-### Host software
+`<name>` is any hardware `EXAMPLE` target listed above. A build takes several
+hours. The result is written to
+`examples_hw/build_<example>/bitstreams/cyt_top.bit` (and `cyt_top.ltx`). To
+program it with `program_fpga.sh`, copy it into the top-level `bitstreams/`
+directory under a name of your choice and pass that name:
 
 ```bash
-nix-shell shell.nix
-cd examples_sw && mkdir build_<example> && cd build_<example>
-cmake ../ -DEXAMPLE=<name>
-make
-./bin/test                    # default size
-./bin/test -s 1048576         # 1 MB transfer
+cp examples_hw/build_<example>/bitstreams/cyt_top.bit bitstreams/<stem>.bit
+cp examples_hw/build_<example>/bitstreams/cyt_top.ltx bitstreams/<stem>.ltx
+sudo bash ./program_fpga.sh <stem>
 ```
 
-Available SW `EXAMPLE` targets: see [examples_sw/CMakeLists.txt](examples_sw/CMakeLists.txt).
+## Evaluation
 
-## Pre-built bitstreams
-
-If a Vivado run fails or you want to skip the 3–4 h bitgen step, the
-[`bitstreams/`](bitstreams/) directory holds known-good bitstreams from the
-paper run, organised one folder per `EXAMPLE` target:
-
-```
-bitstreams/
-├── audio_processing/{cyt_top.bit, cyt_top.ltx}
-├── digital_signature/...
-├── secure_storage/...
-├── signed_compression/...
-├── speech_recognition/...
-├── aes_ctr/  fft/  quantize/  rle/  rsa/  sha256/  svm/
-├── 1vfpga/  2vfpga/  4vfpga/  8vfpga/
-├── perf_local/  perf_fpga/
-└── static/
-```
-
-To program one:
-
-```bash
-cp bitstreams/<example>/cyt_top.bit bitstreams/cyt_top.bit
-cp bitstreams/<example>/cyt_top.ltx bitstreams/cyt_top.ltx   # if present
-sudo bash ./program_fpga.sh cyt_top
-```
-
-## Running experiments
-
-The evaluation pipeline (compile scripts, CSV aggregation, plot generation)
-lives in the µShell repo under
-[`evaluation/scripts/`](https://github.com/TUM-DSE/microShell/tree/master/evaluation/scripts).
-Those scripts take the path to **this** repo as an argument when measuring
-the baseline data points (e.g.
-`bash compile_hw_baseline.sh /path/to/microShell-baseline`). See
-[REPRODUCE.md](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md)
-on the master branch for the end-to-end flow.
-
-## Repository layout
-
-```
-microShell (baseline)/
-├── examples_hw/apps/         # HW pipelines (audio_processing, digital_signature, ...)
-│   └── modules/              #   single-module bring-ups (fft, rsa, sha256, ...)
-├── examples_sw/apps/         # Host programs, mirrors examples_hw
-│   └── modules/              #   per-module test programs
-├── sw/{include,src}/         # Coyote runtime (cThread, sgEntry, CoyoteOper, ...)
-├── driver/                   # Linux kernel driver
-├── hw/                       # Coyote shell HDL
-├── bitstreams/               # Pre-built .bit / .ltx, one folder per EXAMPLE target
-├── evaluation/               # Synced from the µShell repo by an external bot — do not edit by hand
-├── program_fpga.sh           # Load bitstream + driver + hugepages
-└── shell.nix                 # Reproducible build environment
-```
+The `evaluation/` directory is a copy of `evaluation/` on the `master` branch
+and is kept in sync automatically, so changes made to it on this branch are
+overwritten. The scripts that measure the baseline take the path to a checkout
+of this branch as an argument. How to run them, and which figure or table each
+one produces, is described in
+[`REPRODUCE.md`](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md)
+on `master`.
 
 ## Troubleshooting
 
-- **Driver won't load** — `sudo rmmod coyote_drv && sudo insmod driver/coyote_drv.ko`. If that fails, reboot and retry.
-- **FPGA programming fails** — verify `bitstreams/cyt_top.bit` exists before running `program_fpga.sh`. Check `sudo dmesg | tail -50` for PCIe / programming errors.
-- **Hugepage shortage** — `cat /proc/sys/vm/nr_hugepages` should be ≥ 1024.
-- **Test process hangs** — `sudo pkill -9 test`, then re-program the FPGA before retrying.
+- **`program_fpga.sh` fails at `insmod`**: `driver/coyote_drv.ko` has not been
+  built (step 2), or was built for a different kernel than the one running.
+- **`program_fpga.sh` reports "device ... not found"**: the hard-coded PCI
+  address `e1:00.0` does not match your card.
+- **Programming fails in Vivado**: check that `bitstreams/<stem>.bit` exists
+  for the stem you passed, and that `xilinx-shell` is available to the user
+  running the script.
+- **Not enough hugepages**: `cat /proc/sys/vm/nr_hugepages` should report at
+  least 1024; set it with `sudo sysctl -w vm.nr_hugepages=1024`.
+- **Host program hangs**: kill it and program the FPGA again before retrying.
 
-## License
+## License and attribution
 
-MIT — see [LICENSE.md](LICENSE.md). Portions derived from
-[Coyote](https://github.com/fpgasystems/Coyote) under BSD-3-Clause; original
-copyright headers retained per file.
+This branch is a derivative of
+[Coyote](https://github.com/fpgasystems/Coyote), developed by the Systems
+Group at ETH Zurich. The shell, driver, host library and build flow are
+Coyote's; the applications under `examples_hw/apps/` and `examples_sw/apps/`
+were added for the µShell evaluation.
+
+The code is released under the MIT license, see [LICENSE.md](LICENSE.md).
+Files derived from Coyote keep their original copyright headers; the
+corresponding third-party license text is reproduced in `LICENSE.md`.
 
 ## Citation
 
