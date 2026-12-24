@@ -45,7 +45,7 @@ where it received the Distinguished Artifact Award.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/ushell_ov_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="img/ushell_ov_light.svg">
-  <img src="img/ushell_ov_light.svg" alt="The µShell stack: applications are dataflow graphs of modules built on the µShell API and can share modules; µShell OS on the host handles capabilities, IPC and scheduling; on the FPGA, µShell links a PCIe bridge through a data interconnect to one capability enforcement unit (CEU) per vFPGA, each holding one module." width="760">
+  <img src="img/ushell_ov_light.svg" alt="µShell as the path of one request: an application on the host is a dataflow graph of modules; on the FPGA the request enters through the PCIe bridge and the data interconnect carries it from module to module, one per vFPGA, through a capability enforcement unit (CEU) on every hop, returning to the host only after the last one. µShell OS on the host programs the CEUs. The layer underneath comes from Coyote." width="860">
 </picture>
 </p>
 
