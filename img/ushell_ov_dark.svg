@@ -1,65 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 394" role="img" aria-label="µShell, drawn as the path of one request. An application on the host is a dataflow graph of modules A, B and C; µShell OS manages capabilities, IPC and scheduling. On the FPGA the request enters through the PCIe bridge, and the data interconnect carries it to each module in its own vFPGA and on to the next, through a capability enforcement unit (CEU) on every hop, returning to the host only after the last module. The layer underneath comes from Coyote.">
-<style>text{font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#e4eaee;font-size:15px}.h{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:19px}.k{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:16px}.n{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:13px}.m{fill:#93a1ad;font-size:14px}.sig-t{fill:#f07fa8;font-size:14px;font-weight:600}.card{fill:#1a2229;stroke:#34414c;stroke-width:1.2}.in{fill:#11171c;stroke:#34414c;stroke-width:1.1}.vb{fill:#15302f;stroke:#4cc2bd;stroke-width:1.3}.sb{fill:#33241a;stroke:#f0a160;stroke-width:1.3}.stb{fill:#2a2138;stroke:#b98bf0;stroke-width:1.3}.ceu{fill:#1a2229;stroke:#f0a160;stroke-width:1.3}.ct{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:15px;fill:#f0a160}.sig{fill:none;stroke:#f07fa8;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.ctl{fill:none;stroke:#93a1ad;stroke-width:1.6;stroke-dasharray:5 4;stroke-linejoin:round}.e{fill:none;stroke:#4cc2bd;stroke-width:1.6}.nd{fill:#15302f;stroke:#4cc2bd;stroke-width:1.4}.dot{fill:#4cc2bd}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 330" role="img" aria-label="µShell, drawn as the path of one request. An application on the host is a dataflow graph of modules A, B and C, managed by µShell OS. On the FPGA the request enters through the PCIe bridge, and the secure data interconnect carries it to each module in its own vFPGA and on to the next, checking capabilities on every hop, and returns it to the host only after the last module. The layer underneath comes from Coyote.">
+<style>text{font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#e4eaee;font-size:15px}.h{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:19px}.k{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:16px}.n{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:13px}.card{fill:#1a2229;stroke:#34414c;stroke-width:1.2}.in{fill:#11171c;stroke:#34414c;stroke-width:1.1}.vb{fill:#15302f;stroke:#4cc2bd;stroke-width:1.3}.sb{fill:#33241a;stroke:#f0a160;stroke-width:1.3}.stb{fill:#2a2138;stroke:#b98bf0;stroke-width:1.3}.sec{fill:#1a2229;stroke:#f0a160;stroke-width:1.4}.sig{fill:none;stroke:#f07fa8;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.e{fill:none;stroke:#4cc2bd;stroke-width:1.6}.nd{fill:#15302f;stroke:#4cc2bd;stroke-width:1.4}.dot{fill:#4cc2bd}</style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f07fa8"/></marker></defs>
-<rect x="216" y="10" width="704" height="92" rx="12" class="vb"/>
-<rect x="216" y="122" width="704" height="190" rx="12" class="sb"/>
-<rect x="216" y="328" width="704" height="56" rx="12" class="stb"/>
-<text x="236" y="42" text-anchor="start" class="h">vFPGAs</text>
-<text x="236" y="63" text-anchor="start" class="m">one module each</text>
-<text x="236" y="156" text-anchor="start" class="h">µShell</text>
-<text x="236" y="352" text-anchor="start" class="h">Coyote base</text>
-<text x="236" y="372" text-anchor="start" class="m">vFPGA regions · MMU · driver</text>
-<rect x="405.0" y="34" width="130" height="44" rx="8" class="card"/>
-<text x="470" y="61.5" text-anchor="middle" class="k">Module A</text>
-<rect x="585.0" y="34" width="130" height="44" rx="8" class="card"/>
-<text x="650" y="61.5" text-anchor="middle" class="k">Module B</text>
-<rect x="765.0" y="34" width="130" height="44" rx="8" class="card"/>
-<text x="830" y="61.5" text-anchor="middle" class="k">Module C</text>
-<rect x="390" y="206" width="510" height="56" rx="8" class="card"/>
-<text x="650.0" y="249" text-anchor="middle" class="k">Data interconnect</text>
-<rect x="10" y="10" width="194" height="374" rx="10" class="card"/>
-<text x="26" y="42" text-anchor="start" class="h">Host</text>
-<rect x="22" y="60" width="170" height="96" rx="8" class="in"/>
-<text x="36" y="87" text-anchor="start" class="k">Application</text>
-<path d="M38,122 H176" class="e"/>
-<circle cx="38" cy="122" r="4" class="dot"/>
-<circle cx="176" cy="122" r="4" class="dot"/>
-<circle cx="70" cy="122" r="13" class="nd"/>
-<text x="70" y="126.5" text-anchor="middle" class="n">A</text>
-<circle cx="107" cy="122" r="13" class="nd"/>
-<text x="107" y="126.5" text-anchor="middle" class="n">B</text>
-<circle cx="144" cy="122" r="13" class="nd"/>
-<text x="144" y="126.5" text-anchor="middle" class="n">C</text>
-<rect x="22" y="180" width="170" height="120" rx="8" class="stb"/>
-<text x="36" y="207" text-anchor="start" class="k">µShell OS</text>
-<text x="36" y="232" text-anchor="start" class="m">capabilities</text>
-<text x="36" y="251" text-anchor="start" class="m">IPC</text>
-<text x="36" y="270" text-anchor="start" class="m">scheduling</text>
-<path d="M107.0,156 V180" class="ctl"/>
-<path d="M192,255.0 H236 M330,208 V157.0 H405.0 M535.0,157.0 H585.0 M715.0,157.0 H765.0" class="ctl"/>
-<path d="M192,226 H448 V78 M492,78 V226 H628 V78 M672,78 V226 H808 V78" class="sig"/>
-<path d="M852,78 V284 H198" class="sig" marker-end="url(#ah)"/>
-<text x="650.0" y="275" text-anchor="middle" class="sig-t">no host between modules</text>
-<rect x="405.0" y="138" width="130" height="38" rx="8" class="ceu"/>
-<path d="M448,138 V176" class="sig" opacity="0.28"/>
-<path d="M492,138 V176" class="sig" opacity="0.28"/>
-<text x="470" y="162.0" text-anchor="middle" class="ct">CEU</text>
-<rect x="585.0" y="138" width="130" height="38" rx="8" class="ceu"/>
-<path d="M628,138 V176" class="sig" opacity="0.28"/>
-<path d="M672,138 V176" class="sig" opacity="0.28"/>
-<text x="650" y="162.0" text-anchor="middle" class="ct">CEU</text>
-<rect x="765.0" y="138" width="130" height="38" rx="8" class="ceu"/>
-<path d="M808,138 V176" class="sig" opacity="0.28"/>
-<path d="M852,138 V176" class="sig" opacity="0.28"/>
-<text x="830" y="162.0" text-anchor="middle" class="ct">CEU</text>
-<rect x="236" y="208" width="118" height="94" rx="8" class="card"/>
-<text x="295.0" y="251.0" text-anchor="middle" class="k">PCIe</text>
-<text x="295.0" y="270.0" text-anchor="middle" class="k">bridge</text>
-<path d="M236,226 H354" class="sig" opacity="0.28"/>
-<path d="M236,284 H354" class="sig" opacity="0.28"/>
-<path d="M704,356.0 h30" class="sig"/>
-<text x="742" y="361.0" text-anchor="start" class="m">data</text>
-<path d="M796,356.0 h30" class="ctl"/>
-<text x="834" y="361.0" text-anchor="start" class="m">control</text>
-<text x="674" y="361.0" text-anchor="end" class="m">CEU: capability check</text>
+<rect x="216" y="10" width="704" height="84" rx="12" class="vb"/>
+<rect x="216" y="114" width="704" height="150" rx="12" class="sb"/>
+<rect x="10" y="280" width="910" height="40" rx="12" class="stb"/>
+<text x="236" y="58.5" text-anchor="start" class="h">vFPGAs</text>
+<text x="236" y="143" text-anchor="start" class="h">µShell</text>
+<text x="26" y="306.5" text-anchor="start" class="h">Coyote base</text>
+<rect x="405.0" y="30" width="130" height="44" rx="8" class="card"/>
+<text x="470" y="57.5" text-anchor="middle" class="k">Module A</text>
+<rect x="585.0" y="30" width="130" height="44" rx="8" class="card"/>
+<text x="650" y="57.5" text-anchor="middle" class="k">Module B</text>
+<rect x="765.0" y="30" width="130" height="44" rx="8" class="card"/>
+<text x="830" y="57.5" text-anchor="middle" class="k">Module C</text>
+<rect x="390" y="154" width="510" height="56" rx="8" class="sec"/>
+<text x="661.0" y="196" text-anchor="middle" class="k">Secure data interconnect</text>
+<rect x="542.0" y="186" width="13" height="10" rx="2" fill="#f0a160"/><path d="M545.0,186 v-3 a3.5,3.5 0 0 1 7,0 v3" fill="none" stroke="#f0a160" stroke-width="1.9"/>
+<rect x="10" y="10" width="194" height="254" rx="10" class="card"/>
+<text x="26" y="40" text-anchor="start" class="h">Host</text>
+<rect x="22" y="54" width="170" height="80" rx="8" class="in"/>
+<text x="36" y="80" text-anchor="start" class="k">Application</text>
+<path d="M38,108 H176" class="e"/>
+<circle cx="38" cy="108" r="4" class="dot"/>
+<circle cx="176" cy="108" r="4" class="dot"/>
+<circle cx="70" cy="108" r="13" class="nd"/>
+<text x="70" y="112.5" text-anchor="middle" class="n">A</text>
+<circle cx="107" cy="108" r="13" class="nd"/>
+<text x="107" y="112.5" text-anchor="middle" class="n">B</text>
+<circle cx="144" cy="108" r="13" class="nd"/>
+<text x="144" y="112.5" text-anchor="middle" class="n">C</text>
+<rect x="22" y="148" width="170" height="108" rx="8" class="stb"/>
+<text x="36" y="207.5" text-anchor="start" class="k">µShell OS</text>
+<path d="M192,172 H448 V74 M492,74 V172 H628 V74 M672,74 V172 H808 V74" class="sig"/>
+<path d="M852,74 V232 H198" class="sig" marker-end="url(#ah)"/>
+<rect x="236" y="154" width="118" height="96" rx="8" class="card"/>
+<text x="295.0" y="207.5" text-anchor="middle" class="k">PCIe bridge</text>
+<path d="M236,172 H354" class="sig" opacity="0.28"/>
+<path d="M236,232 H354" class="sig" opacity="0.28"/>
 </svg>
