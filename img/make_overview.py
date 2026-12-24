@@ -19,24 +19,25 @@ THEME = {
 SANS = '"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif'
 HEAD = '"Archivo","Helvetica Neue",Arial,sans-serif'
 
-ALT = ('µShell, drawn as the path of one request. An application on the host is a dataflow graph of modules A, B and C, '
-       'managed by µShell OS. On the FPGA the request enters through the PCIe bridge, and the secure data interconnect '
-       'carries it to each module in its own vFPGA and on to the next, checking capabilities on every hop, and returns '
-       'it to the host only after the last module. The layer underneath comes from Coyote.')
+ALT = ('µShell, drawn as the path of one request. On the host, an application is a dataflow graph of modules A, B and C, '
+       'and µShell OS handles capabilities, IPC and scheduling. On the FPGA the request enters through the PCIe bridge, '
+       'and the secure data interconnect carries it to each module in its own vFPGA and on to the next, through a '
+       'capability check on every hop, and returns it to the host only after the last module. The layer underneath '
+       'comes from Coyote.')
 
 
 def overview(t):
     o = []
     A = o.append
-    W, H = 930, 330
+    W, H = 930, 396
     A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{ALT}">')
     A('<style>'
       f'text{{font-family:{SANS};fill:{t["ink"]};font-size:15px}}'
       f'.h{{font-family:{HEAD};font-weight:700;font-size:19px}}'
       f'.k{{font-family:{HEAD};font-weight:700;font-size:16px}}'
       f'.n{{font-family:{HEAD};font-weight:700;font-size:13px}}'
+      f'.col{{font-family:{HEAD};font-weight:700;font-size:12.5px;letter-spacing:2px;fill:{t["muted"]}}}'
       f'.card{{fill:{t["card"]};stroke:{t["line"]};stroke-width:1.2}}'
-      f'.in{{fill:{t["board"]};stroke:{t["line"]};stroke-width:1.1}}'
       f'.vb{{fill:{t["v_fill"]};stroke:{t["v_line"]};stroke-width:1.3}}'
       f'.sb{{fill:{t["s_fill"]};stroke:{t["s_line"]};stroke-width:1.3}}'
       f'.stb{{fill:{t["st_fill"]};stroke:{t["st_line"]};stroke-width:1.3}}'
@@ -44,6 +45,8 @@ def overview(t):
       f'.sig{{fill:none;stroke:{t["sig"]};stroke-width:3;stroke-linejoin:round;stroke-linecap:round}}'
       f'.e{{fill:none;stroke:{t["v_line"]};stroke-width:1.6}}'
       f'.nd{{fill:{t["v_fill"]};stroke:{t["v_line"]};stroke-width:1.4}}.dot{{fill:{t["v_line"]}}}'
+      '.i{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+      f'.iv{{stroke:{t["v_line"]}}}.is{{stroke:{t["s_line"]}}}.ip{{stroke:{t["st_line"]}}}'
       '</style>')
     A('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">'
       f'<path d="M0,0 L10,5 L0,10 z" fill="{t["sig"]}"/></marker></defs>')
@@ -55,68 +58,92 @@ def overview(t):
         c = f' class="{cls}"' if cls else ''
         A(f'<text x="{x}" y="{y}" text-anchor="{anchor}"{c}>{s}</text>')
 
-    X0, X1 = 216, 920                 # bands
-    VY, VH = 10, 84                   # vFPGAs
-    SY, SH = 114, 150                 # µShell
-    TY, TH = 280, 40                  # Coyote base
-    rect(X0, VY, X1 - X0, VH, 'vb', 12)
-    rect(X0, SY, X1 - X0, SH, 'sb', 12)
-    rect(10, TY, X1 - 10, TH, 'stb', 12)
-    text(X0 + 20, VY + VH / 2 + 6.5, 'vFPGAs', 'h')
-    text(X0 + 20, SY + 29, 'µShell', 'h')
-    text(26, TY + TH / 2 + 6.5, 'Coyote base', 'h')
+    def icon(x, y, d, cls):           # d is drawn around (0,0)
+        A(f'<path transform="translate({x},{y})" d="{d}" class="i {cls}"/>')
+
+    CHIP = ('M-7,-7 h14 v14 h-14 z M-3.5,-7 v-4 M3.5,-7 v-4 M-3.5,7 v4 M3.5,7 v4 '
+            'M-7,-3.5 h-4 M-7,3.5 h-4 M7,-3.5 h4 M7,3.5 h4')
+    KEY = 'M-3,0 a4.5,4.5 0 1 0 -9,0 a4.5,4.5 0 1 0 9,0 M-3,0 H11 M7,0 v5 M11,0 v4'
+    IPC = 'M-10,-5 H9 M4,-10 L9,-5 L4,0 M10,5 H-9 M-4,0 L-9,5 L-4,10'
+    CLOCK = 'M10,0 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 M0,-5.5 V0 L4,3'
+    EDGE = 'M-15,-6 H15 V2 H-15 z M-10,2 v5 M-5,2 v5 M0,2 v5 M5,2 v5 M10,2 v5'
+    CROSS = 'M-10,-6 H-5 C0,-6 0,6 5,6 H10 M-10,6 H-5 C0,6 0,-6 5,-6 H10 M7,-9 L10,-6 L7,-3 M7,3 L10,6 L7,9'
+
+    LX0, LX1 = 10, 204                # host column
+    X0, X1 = 232, 920                 # FPGA column
+    R1, H1 = 34, 104                  # applications | vFPGAs
+    R2, H2 = 154, 174                 # µShell OS    | µShell
+    R3, H3 = 344, 42                  # Coyote base
+    text(LX0 + 16, 22, 'HOST', 'col')
+    text(X0 + 20, 22, 'FPGA', 'col')
+    rect(LX0, R1, LX1 - LX0, H1, 'card', 12)
+    rect(X0, R1, X1 - X0, H1, 'vb', 12)
+    rect(LX0, R2, LX1 - LX0, H2, 'stb', 12)
+    rect(X0, R2, X1 - X0, H2, 'sb', 12)
+    rect(LX0, R3, X1 - LX0, H3, 'stb', 12)
+    text(LX0 + 16, R1 + 31, 'Application', 'h')
+    text(X0 + 20, R1 + H1 / 2 + 6.5, 'vFPGAs', 'h')
+    text(LX0 + 16, R2 + 31, 'µShell OS', 'h')
+    text(X0 + 20, R2 + 31, 'µShell', 'h')
+    text(LX0 + 16, R3 + H3 / 2 + 6.5, 'Coyote base', 'h')
+
+    # the application: a dataflow graph of modules
+    gy, gx = R1 + 68, [LX0 + 18, LX0 + 53, LX0 + 97, LX0 + 141, LX0 + 176]
+    A(f'<path d="M{gx[0]},{gy} H{gx[4]}" class="e"/>')
+    for x in (gx[0], gx[4]):
+        A(f'<circle cx="{x}" cy="{gy}" r="4.5" class="dot"/>')
+    for x, n in zip(gx[1:4], 'ABC'):
+        A(f'<circle cx="{x}" cy="{gy}" r="15" class="nd"/>')
+        text(x, gy + 4.5, n, 'n', 'middle')
 
     # modules, one per vFPGA
     C = [470, 650, 830]
-    KW, KH, KY = 130, 44, VY + 20
+    KW, KH, KY = 140, 60, R1 + 22
     for c, name in zip(C, 'ABC'):
         rect(c - KW / 2, KY, KW, KH, 'card')
-        text(c, KY + KH / 2 + 5.5, f'Module {name}', 'k', 'middle')
+        icon(c - 42, KY + KH / 2, CHIP, 'iv')
+        text(c - 22, KY + KH / 2 + 5.5, f'Module {name}', 'k')
 
-    # the secure data interconnect: one wide card under all modules
-    WX0, WX1 = C[0] - 80, C[2] + 70
-    WY, WH = SY + 40, 56
+    # µShell: bridge and secure data interconnect share one row
+    WY, WH = R2 + 46, 110
+    WX0, WX1 = C[0] - 80, X1 - 20
+    GX, GW = X0 + 20, 118
+    py, yr = WY + 25, WY + WH - 25    # the lanes the request goes in and returns on
+    ym = (py + yr) / 2
     rect(WX0, WY, WX1 - WX0, WH, 'sec')
-    py = WY + 18                      # the lane the request goes in on
-    yr = WY + WH + 22                 # and the one it returns on
-    tx, ty = (C[0] + C[2]) / 2 + 11, WY + 42
-    text(tx, ty, 'Secure data interconnect', 'k', 'middle')
-    lx, ly = tx - 119, ty - 10
-    A(f'<rect x="{lx}" y="{ly}" width="13" height="10" rx="2" fill="{t["s_line"]}"/>'
-      f'<path d="M{lx + 3},{ly} v-3 a3.5,3.5 0 0 1 7,0 v3" fill="none" stroke="{t["s_line"]}" stroke-width="1.9"/>')
+    tx = (C[0] + C[2]) / 2
+    icon(tx - 104, ym, CROSS, 'is')
+    text(tx - 82, ym + 5.5, 'Secure data interconnect', 'k')
 
-    # the host: an application and µShell OS
-    EX, EW = 10, 194
-    rect(EX, VY, EW, SY + SH - VY, 'card', 10)
-    text(EX + 16, VY + 30, 'Host', 'h')
-    ax, ay, aw, ah = EX + 12, VY + 44, EW - 24, 80
-    rect(ax, ay, aw, ah, 'in')
-    text(ax + 14, ay + 26, 'Application', 'k')
-    gy, gx = ay + 54, [ax + 16, ax + 48, ax + 85, ax + 122, ax + 154]
-    A(f'<path d="M{gx[0]},{gy} H{gx[4]}" class="e"/>')
-    for x in (gx[0], gx[4]):
-        A(f'<circle cx="{x}" cy="{gy}" r="4" class="dot"/>')
-    for x, n in zip(gx[1:4], 'ABC'):
-        A(f'<circle cx="{x}" cy="{gy}" r="13" class="nd"/>')
-        text(x, gy + 4.5, n, 'n', 'middle')
-    oy, oh = py - 24, yr - py + 48
-    rect(ax, oy, aw, oh, 'stb')
-    text(ax + 14, (py + yr) / 2 + 5.5, 'µShell OS', 'k')
+    # µShell OS: capabilities, IPC, scheduling
+    TS = 46
+    for i, (d, dx) in enumerate(((KEY, 1), (IPC, 0), (CLOCK, 0))):
+        x = LX0 + 16 + i * (TS + 12)
+        rect(x, ym - TS / 2, TS, TS, 'card')
+        icon(x + TS / 2 + dx, ym, d, 'ip')
 
     # the request: one line, one arrowhead where it returns to the host
     d, top = 22, KY + KH
-    p = f'M{ax + aw},{py} H{C[0] - d} V{top}'
+    p = f'M{LX1},{py} H{C[0] - d} V{top}'
     for a_, b_ in ((0, 1), (1, 2)):
         p += f' M{C[a_] + d},{top} V{py} H{C[b_] - d} V{top}'
     A(f'<path d="{p}" class="sig"/>')
-    A(f'<path d="M{C[2] + d},{top} V{yr} H{ax + aw + 6}" class="sig" marker-end="url(#ah)"/>')
+    A(f'<path d="M{C[2] + d},{top} V{yr} H{LX1 + 7}" class="sig" marker-end="url(#ah)"/>')
 
     # the PCIe bridge: everything to and from the host passes it
-    GX, GW = X0 + 20, 118
-    rect(GX, py - 18, GW, yr - py + 36, 'card')
-    text(GX + GW / 2, (py + yr) / 2 + 5.5, 'PCIe bridge', 'k', 'middle')
+    rect(GX, WY, GW, WH, 'card')
     for y in (py, yr):
         A(f'<path d="M{GX},{y} H{GX + GW}" class="sig" opacity="0.28"/>')
+    icon(GX + GW / 2, ym - 12, EDGE, 'is')
+    text(GX + GW / 2, ym + 16, 'PCIe bridge', 'k', 'middle')
+
+    # a capability check on every hop into and out of a module
+    PW, PH = 70, 24
+    for c in C:
+        rect(c - PW / 2, WY - PH / 2, PW, PH, 'sec', 12)
+        lx, ly = c - 6, WY - 3
+        A(f'<rect x="{lx}" y="{ly}" width="12" height="9" rx="1.8" fill="{t["s_line"]}"/>'
+          f'<path d="M{lx + 2.8},{ly} v-2.8 a3.2,3.2 0 0 1 6.4,0 v2.8" fill="none" stroke="{t["s_line"]}" stroke-width="1.8"/>')
 
     A('</svg>')
     return '\n'.join(o)
