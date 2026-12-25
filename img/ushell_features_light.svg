@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 277" role="img" aria-label="Why µShell: Build once, reuse everywhere: Each module is shared by every app. Compose at run time: New pipelines without a new bitstream. Isolated in hardware: A capability check on every hop. A few lines of C++: Accelerators as dataflow graphs. Fewer reconfigurations: The scheduler reuses loaded modules. Ready to run: Bitstreams included for the Alveo U280.">
-<style>text{font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#5a6875;font-size:14.5px}.k{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:17px;fill:#17202a}.card{fill:#ffffff;stroke:#c6cfd6;stroke-width:1.2}.i{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
-<rect x="10" y="10" width="296" height="118" rx="12" class="card"/>
-<rect x="28" y="26" width="40" height="40" rx="9" fill="#e2f2f1" stroke="#0f7b78" stroke-width="1.2"/>
-<path transform="translate(48,46)" d="M-7,-7 h14 v14 h-14 z M-3.5,-7 v-4 M3.5,-7 v-4 M-3.5,7 v4 M3.5,7 v4 M-7,-3.5 h-4 M-7,3.5 h-4 M7,-3.5 h4 M7,3.5 h4" class="i" stroke="#0f7b78"/>
-<text x="28" y="90" class="k">Build once, reuse everywhere</text>
-<text x="28" y="111">Each module is shared by every app.</text>
-<rect x="327" y="10" width="296" height="118" rx="12" class="card"/>
-<rect x="345" y="26" width="40" height="40" rx="9" fill="#fbeee2" stroke="#b45c12" stroke-width="1.2"/>
-<path transform="translate(365,46)" d="M-10,-6 H-5 C0,-6 0,6 5,6 H10 M-10,6 H-5 C0,6 0,-6 5,-6 H10 M7,-9 L10,-6 L7,-3 M7,3 L10,6 L7,9" class="i" stroke="#b45c12"/>
-<text x="345" y="90" class="k">Compose at run time</text>
-<text x="345" y="111">New pipelines without a new bitstream.</text>
-<rect x="644" y="10" width="296" height="118" rx="12" class="card"/>
-<rect x="662" y="26" width="40" height="40" rx="9" fill="#fbeee2" stroke="#b45c12" stroke-width="1.2"/>
-<path transform="translate(682,46)" d="M-7,-1 h14 v10 h-14 z M-4,-1 v-4 a4,4 0 0 1 8,0 v4" class="i" stroke="#b45c12"/>
-<text x="662" y="90" class="k">Isolated in hardware</text>
-<text x="662" y="111">A capability check on every hop.</text>
-<rect x="10" y="149" width="296" height="118" rx="12" class="card"/>
-<rect x="28" y="165" width="40" height="40" rx="9" fill="#f1e9fa" stroke="#7a3fb8" stroke-width="1.2"/>
-<path transform="translate(48,185)" d="M-4,-7 L-11,0 L-4,7 M4,-7 L11,0 L4,7" class="i" stroke="#7a3fb8"/>
-<text x="28" y="229" class="k">A few lines of C++</text>
-<text x="28" y="250">Accelerators as dataflow graphs.</text>
-<rect x="327" y="149" width="296" height="118" rx="12" class="card"/>
-<rect x="345" y="165" width="40" height="40" rx="9" fill="#f1e9fa" stroke="#7a3fb8" stroke-width="1.2"/>
-<path transform="translate(365,185)" d="M10,0 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 M0,-5.5 V0 L4,3" class="i" stroke="#7a3fb8"/>
-<text x="345" y="229" class="k">Fewer reconfigurations</text>
-<text x="345" y="250">The scheduler reuses loaded modules.</text>
-<rect x="644" y="149" width="296" height="118" rx="12" class="card"/>
-<rect x="662" y="165" width="40" height="40" rx="9" fill="#e2f2f1" stroke="#0f7b78" stroke-width="1.2"/>
-<path transform="translate(682,185)" d="M-5,-9 L9,0 L-5,9 z" class="i" stroke="#0f7b78"/>
-<text x="662" y="229" class="k">Ready to run</text>
-<text x="662" y="250">Bitstreams included for the Alveo U280.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 336" role="img" aria-label="Why µShell: Build once, reuse everywhere: Each module is shared by every app. Compose at run time: New pipelines without a new bitstream. Isolated in hardware: A capability check on every hop. A few lines of C++: Accelerators as dataflow graphs. Fewer reconfigurations: The scheduler reuses loaded modules. Ready to run: Bitstreams included for the Alveo U280.">
+<style>text{font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#5a6875;font-size:17.5px}.k{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:21px;fill:#17202a}.card{fill:#ffffff;stroke:#c6cfd6;stroke-width:1.2}.i{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="10" y="10" width="445" height="92" rx="12" class="card"/>
+<rect x="30" y="30" width="52" height="52" rx="11" fill="#e2f2f1" stroke="#0f7b78" stroke-width="1.2"/>
+<path transform="translate(56,56) scale(1.25)" d="M-7,-7 h14 v14 h-14 z M-3.5,-7 v-4 M3.5,-7 v-4 M-3.5,7 v4 M3.5,7 v4 M-7,-3.5 h-4 M-7,3.5 h-4 M7,-3.5 h4 M7,3.5 h4" class="i" stroke="#0f7b78"/>
+<text x="100" y="51" class="k">Build once, reuse everywhere</text>
+<text x="100" y="76">Each module is shared by every app.</text>
+<rect x="475" y="10" width="445" height="92" rx="12" class="card"/>
+<rect x="495" y="30" width="52" height="52" rx="11" fill="#fbeee2" stroke="#b45c12" stroke-width="1.2"/>
+<path transform="translate(521,56) scale(1.25)" d="M-10,-6 H-5 C0,-6 0,6 5,6 H10 M-10,6 H-5 C0,6 0,-6 5,-6 H10 M7,-9 L10,-6 L7,-3 M7,3 L10,6 L7,9" class="i" stroke="#b45c12"/>
+<text x="565" y="51" class="k">Compose at run time</text>
+<text x="565" y="76">New pipelines without a new bitstream.</text>
+<rect x="10" y="122" width="445" height="92" rx="12" class="card"/>
+<rect x="30" y="142" width="52" height="52" rx="11" fill="#fbeee2" stroke="#b45c12" stroke-width="1.2"/>
+<path transform="translate(56,168) scale(1.25)" d="M-7,-1 h14 v10 h-14 z M-4,-1 v-4 a4,4 0 0 1 8,0 v4" class="i" stroke="#b45c12"/>
+<text x="100" y="163" class="k">Isolated in hardware</text>
+<text x="100" y="188">A capability check on every hop.</text>
+<rect x="475" y="122" width="445" height="92" rx="12" class="card"/>
+<rect x="495" y="142" width="52" height="52" rx="11" fill="#f1e9fa" stroke="#7a3fb8" stroke-width="1.2"/>
+<path transform="translate(521,168) scale(1.25)" d="M-4,-7 L-11,0 L-4,7 M4,-7 L11,0 L4,7" class="i" stroke="#7a3fb8"/>
+<text x="565" y="163" class="k">A few lines of C++</text>
+<text x="565" y="188">Accelerators as dataflow graphs.</text>
+<rect x="10" y="234" width="445" height="92" rx="12" class="card"/>
+<rect x="30" y="254" width="52" height="52" rx="11" fill="#f1e9fa" stroke="#7a3fb8" stroke-width="1.2"/>
+<path transform="translate(56,280) scale(1.25)" d="M10,0 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 M0,-5.5 V0 L4,3" class="i" stroke="#7a3fb8"/>
+<text x="100" y="275" class="k">Fewer reconfigurations</text>
+<text x="100" y="300">The scheduler reuses loaded modules.</text>
+<rect x="475" y="234" width="445" height="92" rx="12" class="card"/>
+<rect x="495" y="254" width="52" height="52" rx="11" fill="#e2f2f1" stroke="#0f7b78" stroke-width="1.2"/>
+<path transform="translate(521,280) scale(1.25)" d="M-5,-9 L9,0 L-5,9 z" class="i" stroke="#0f7b78"/>
+<text x="565" y="275" class="k">Ready to run</text>
+<text x="565" y="300">Bitstreams included for the Alveo U280.</text>
 </svg>

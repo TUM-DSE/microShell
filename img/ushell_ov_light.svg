@@ -41,7 +41,9 @@
 <path transform="translate(107.0,255.0)" d="M-10,-5 H9 M4,-10 L9,-5 L4,0 M10,5 H-9 M-4,0 L-9,5 L-4,10" class="i ip"/>
 <rect x="142" y="232.0" width="46" height="46" rx="8" class="card"/>
 <path transform="translate(165.0,255.0)" d="M10,0 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 M0,-5.5 V0 L4,3" class="i ip"/>
-<path d="M204,225 H448 V116 M492,116 V225 H628 V116 M672,116 V225 H808 V116" class="sig"/>
+<path d="M204,225 H448 V121" class="sig" marker-end="url(#ah)"/>
+<path d="M492,116 V225 H628 V121" class="sig" marker-end="url(#ah)"/>
+<path d="M672,116 V225 H808 V121" class="sig" marker-end="url(#ah)"/>
 <path d="M852,116 V285 H211" class="sig" marker-end="url(#ah)"/>
 <rect x="252" y="200" width="118" height="110" rx="8" class="card"/>
 <path d="M252,225 H370" class="sig" opacity="0.28"/>

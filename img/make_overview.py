@@ -131,10 +131,10 @@ def overview(t, name):
 
     # the request: one line, one arrowhead where it returns to the host
     d, top = 22, KY + KH
-    p = f'M{LX1},{py} H{C[0] - d} V{top}'
+    tip = top + 5                     # an arrowhead into every module
+    A(f'<path d="M{LX1},{py} H{C[0] - d} V{tip}" class="sig" marker-end="url(#ah)"/>')
     for a_, b_ in ((0, 1), (1, 2)):
-        p += f' M{C[a_] + d},{top} V{py} H{C[b_] - d} V{top}'
-    A(f'<path d="{p}" class="sig"/>')
+        A(f'<path d="M{C[a_] + d},{top} V{py} H{C[b_] - d} V{tip}" class="sig" marker-end="url(#ah)"/>')
     A(f'<path d="M{C[2] + d},{top} V{yr} H{LX1 + 7}" class="sig" marker-end="url(#ah)"/>')
 
     # the PCIe bridge: everything to and from the host passes it
@@ -159,8 +159,8 @@ def overview(t, name):
 def features(t):
     o = []
     A = o.append
-    CW, CH, G = 296, 118, 21
-    W, H = 3 * CW + 2 * G + 20, 2 * CH + G + 20
+    CW, CH, G = 445, 92, 20
+    W, H = 2 * CW + G + 20, 3 * CH + 2 * G + 20
     items = (
         ('Build once, reuse everywhere', 'Each module is shared by every app.', 'v',
          'M-7,-7 h14 v14 h-14 z M-3.5,-7 v-4 M3.5,-7 v-4 M-3.5,7 v4 M3.5,7 v4 M-7,-3.5 h-4 M-7,3.5 h-4 M7,-3.5 h4 M7,3.5 h4'),
@@ -178,18 +178,18 @@ def features(t):
     alt = 'Why µShell: ' + ' '.join(f'{h}: {s}' for h, s, _, _ in items)
     A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">')
     A('<style>'
-      f'text{{font-family:{SANS};fill:{t["muted"]};font-size:14.5px}}'
-      f'.k{{font-family:{HEAD};font-weight:700;font-size:17px;fill:{t["ink"]}}}'
+      f'text{{font-family:{SANS};fill:{t["muted"]};font-size:17.5px}}'
+      f'.k{{font-family:{HEAD};font-weight:700;font-size:21px;fill:{t["ink"]}}}'
       f'.card{{fill:{t["card"]};stroke:{t["line"]};stroke-width:1.2}}'
       '.i{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
       '</style>')
     for n, (h, s, c, d) in enumerate(items):
-        x, y = 10 + (n % 3) * (CW + G), 10 + (n // 3) * (CH + G)
+        x, y = 10 + (n % 2) * (CW + G), 10 + (n // 2) * (CH + G)
         A(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="12" class="card"/>')
-        A(f'<rect x="{x + 18}" y="{y + 16}" width="40" height="40" rx="9" fill="{t[c + "_fill"]}" stroke="{t[c + "_line"]}" stroke-width="1.2"/>')
-        A(f'<path transform="translate({x + 38},{y + 36})" d="{d}" class="i" stroke="{t[c + "_line"]}"/>')
-        A(f'<text x="{x + 18}" y="{y + 80}" class="k">{h}</text>')
-        A(f'<text x="{x + 18}" y="{y + 101}">{s}</text>')
+        A(f'<rect x="{x + 20}" y="{y + 20}" width="52" height="52" rx="11" fill="{t[c + "_fill"]}" stroke="{t[c + "_line"]}" stroke-width="1.2"/>')
+        A(f'<path transform="translate({x + 46},{y + 46}) scale(1.25)" d="{d}" class="i" stroke="{t[c + "_line"]}"/>')
+        A(f'<text x="{x + 90}" y="{y + 41}" class="k">{h}</text>')
+        A(f'<text x="{x + 90}" y="{y + 66}">{s}</text>')
     A('</svg>')
     return '\n'.join(o)
 
