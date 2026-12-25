@@ -2,18 +2,21 @@
 
     python3 make_overview.py    # writes ushell_{ov,logo}_{light,dark}.svg next to this script
 """
+import base64
 import os
 import sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
+LOGO_AR = 3.3
 
 THEME = {
     'light': dict(ink='#17202a', muted='#5a6875', line='#c6cfd6', card='#ffffff', board='#f3f5f6',
                   v_fill='#e2f2f1', v_line='#0f7b78', s_fill='#fbeee2', s_line='#b45c12',
-                  st_fill='#f1e9fa', st_line='#7a3fb8', sig='#b8336a'),
+                  st_fill='#f1e9fa', st_line='#7a3fb8', sig='#b8336a', c_fill='#f8e6e3', c_line='#ba4f45'),
     'dark': dict(ink='#e4eaee', muted='#93a1ad', line='#34414c', card='#1a2229', board='#11171c',
                  v_fill='#15302f', v_line='#4cc2bd', s_fill='#33241a', s_line='#f0a160',
-                 st_fill='#2a2138', st_line='#b98bf0', sig='#f07fa8'),
+                 st_fill='#2a2138', st_line='#b98bf0', sig='#f07fa8', c_fill='#34201d', c_line='#e07a6e'),
 }
 
 SANS = '"Source Sans 3","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif'
@@ -26,10 +29,10 @@ ALT = ('µShell, drawn as the path of one request. On the host, an application i
        'comes from Coyote.')
 
 
-def overview(t):
+def overview(t, name):
     o = []
     A = o.append
-    W, H = 930, 396
+    W, H = 930, 410
     A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{ALT}">')
     A('<style>'
       f'text{{font-family:{SANS};fill:{t["ink"]};font-size:15px}}'
@@ -41,6 +44,7 @@ def overview(t):
       f'.vb{{fill:{t["v_fill"]};stroke:{t["v_line"]};stroke-width:1.3}}'
       f'.sb{{fill:{t["s_fill"]};stroke:{t["s_line"]};stroke-width:1.3}}'
       f'.stb{{fill:{t["st_fill"]};stroke:{t["st_line"]};stroke-width:1.3}}'
+      f'.cb{{fill:{t["c_fill"]};stroke:{t["c_line"]};stroke-width:1.3}}'
       f'.sec{{fill:{t["card"]};stroke:{t["s_line"]};stroke-width:1.4}}'
       f'.sig{{fill:none;stroke:{t["sig"]};stroke-width:3;stroke-linejoin:round;stroke-linecap:round}}'
       f'.e{{fill:none;stroke:{t["v_line"]};stroke-width:1.6}}'
@@ -73,19 +77,22 @@ def overview(t):
     X0, X1 = 232, 920                 # FPGA column
     R1, H1 = 34, 104                  # applications | vFPGAs
     R2, H2 = 154, 174                 # µShell OS    | µShell
-    R3, H3 = 344, 42                  # Coyote base
+    R3, H3 = 344, 56                  # Coyote base
     text(LX0 + 16, 22, 'HOST', 'col')
     text(X0 + 20, 22, 'FPGA', 'col')
     rect(LX0, R1, LX1 - LX0, H1, 'card', 12)
     rect(X0, R1, X1 - X0, H1, 'vb', 12)
     rect(LX0, R2, LX1 - LX0, H2, 'stb', 12)
     rect(X0, R2, X1 - X0, H2, 'sb', 12)
-    rect(LX0, R3, X1 - LX0, H3, 'stb', 12)
+    rect(LX0, R3, X1 - LX0, H3, 'cb', 12)
     text(LX0 + 16, R1 + 31, 'Application', 'h')
     text(X0 + 20, R1 + H1 / 2 + 6.5, 'vFPGAs', 'h')
     text(LX0 + 16, R2 + 31, 'µShell OS', 'h')
     text(X0 + 20, R2 + 31, 'µShell', 'h')
-    text(LX0 + 16, R3 + H3 / 2 + 6.5, 'Coyote base', 'h')
+    text(LX0 + 16, R3 + H3 / 2 + 6.5, 'Built on', 'h')
+    png = base64.b64encode(open(f'{HERE}/cyt_logo_{name}.png', 'rb').read()).decode()
+    lh = 44                           # the Coyote logo, 3.2:1 with its glow
+    A(f'<image x="{LX0 + 100}" y="{R3 + (H3 - lh) / 2}" height="{lh}" width="{lh * LOGO_AR:.1f}" href="data:image/png;base64,{png}"/>')
 
     # the application: a dataflow graph of modules
     gy, gx = R1 + 68, [LX0 + 18, LX0 + 53, LX0 + 97, LX0 + 141, LX0 + 176]
@@ -149,6 +156,44 @@ def overview(t):
     return '\n'.join(o)
 
 
+def features(t):
+    o = []
+    A = o.append
+    CW, CH, G = 296, 118, 21
+    W, H = 3 * CW + 2 * G + 20, 2 * CH + G + 20
+    items = (
+        ('Build once, reuse everywhere', 'Each module is shared by every app.', 'v',
+         'M-7,-7 h14 v14 h-14 z M-3.5,-7 v-4 M3.5,-7 v-4 M-3.5,7 v4 M3.5,7 v4 M-7,-3.5 h-4 M-7,3.5 h-4 M7,-3.5 h4 M7,3.5 h4'),
+        ('Compose at run time', 'New pipelines without a new bitstream.', 's',
+         'M-10,-6 H-5 C0,-6 0,6 5,6 H10 M-10,6 H-5 C0,6 0,-6 5,-6 H10 M7,-9 L10,-6 L7,-3 M7,3 L10,6 L7,9'),
+        ('Isolated in hardware', 'A capability check on every hop.', 's',
+         'M-7,-1 h14 v10 h-14 z M-4,-1 v-4 a4,4 0 0 1 8,0 v4'),
+        ('A few lines of C++', 'Accelerators as dataflow graphs.', 'st',
+         'M-4,-7 L-11,0 L-4,7 M4,-7 L11,0 L4,7'),
+        ('Fewer reconfigurations', 'The scheduler reuses loaded modules.', 'st',
+         'M10,0 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 M0,-5.5 V0 L4,3'),
+        ('Ready to run', 'Bitstreams included for the Alveo U280.', 'v',
+         'M-5,-9 L9,0 L-5,9 z'),
+    )
+    alt = 'Why µShell: ' + ' '.join(f'{h}: {s}' for h, s, _, _ in items)
+    A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">')
+    A('<style>'
+      f'text{{font-family:{SANS};fill:{t["muted"]};font-size:14.5px}}'
+      f'.k{{font-family:{HEAD};font-weight:700;font-size:17px;fill:{t["ink"]}}}'
+      f'.card{{fill:{t["card"]};stroke:{t["line"]};stroke-width:1.2}}'
+      '.i{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+      '</style>')
+    for n, (h, s, c, d) in enumerate(items):
+        x, y = 10 + (n % 3) * (CW + G), 10 + (n // 3) * (CH + G)
+        A(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="12" class="card"/>')
+        A(f'<rect x="{x + 18}" y="{y + 16}" width="40" height="40" rx="9" fill="{t[c + "_fill"]}" stroke="{t[c + "_line"]}" stroke-width="1.2"/>')
+        A(f'<path transform="translate({x + 38},{y + 36})" d="{d}" class="i" stroke="{t[c + "_line"]}"/>')
+        A(f'<text x="{x + 18}" y="{y + 80}" class="k">{h}</text>')
+        A(f'<text x="{x + 18}" y="{y + 101}">{s}</text>')
+    A('</svg>')
+    return '\n'.join(o)
+
+
 def logo(t):
     o = []
     A = o.append
@@ -167,5 +212,6 @@ def logo(t):
 
 
 for name, t in THEME.items():
-    open(f'{OUT}/ushell_ov_{name}.svg', 'w').write(overview(t))
+    open(f'{OUT}/ushell_ov_{name}.svg', 'w').write(overview(t, name))
+    open(f'{OUT}/ushell_features_{name}.svg', 'w').write(features(t))
     open(f'{OUT}/ushell_logo_{name}.svg', 'w').write(logo(t))

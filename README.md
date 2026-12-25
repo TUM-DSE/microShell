@@ -27,62 +27,19 @@ where it received the Distinguished Artifact Award.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/ushell_ov_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="img/ushell_ov_light.svg">
-  <img src="img/ushell_ov_light.svg" alt="µShell as the path of one request: on the host, an application is a dataflow graph of modules and µShell OS handles capabilities, IPC and scheduling; on the FPGA the request enters through the PCIe bridge and the secure data interconnect carries it from module to module, one per vFPGA, through a capability check on every hop, returning to the host only after the last one. The layer underneath comes from Coyote." width="860">
+  <img src="img/ushell_ov_light.svg" alt="µShell as the path of one request: on the host, an application is a dataflow graph of modules and µShell OS handles capabilities, IPC and scheduling; on the FPGA the request enters through the PCIe bridge and the secure data interconnect carries it from module to module, one per vFPGA, through a capability check on every hop, returning to the host only after the last one. µShell is built on Coyote, shown with its logo." width="860">
 </picture>
 </p>
 
 ## Why µShell?
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🧩 Build once, reuse everywhere
-Each hardware module lives in its own vFPGA. Every application that needs
-an FFT or an AES core shares the one that is already there.
-
-</td>
-<td width="50%" valign="top">
-
-### 🔀 Compose at run time
-Modules are wired together by an on-chip interconnect. A new pipeline is a
-register write, not a new bitstream.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔒 Isolated in hardware
-Every hop is checked against a capability. A module cannot choose where its
-output goes or which memory it touches.
-
-</td>
-<td valign="top">
-
-### ✍️ A few lines of C++
-Describe an accelerator as a dataflow graph of tasks and buffers; µShell
-takes care of the wiring and the permissions.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### ⏱️ Fewer reconfigurations
-The scheduler knows which modules are loaded and reuses them instead of
-reprogramming the FPGA.
-
-</td>
-<td valign="top">
-
-### 🚀 Ready to run
-Seven modules, five composed applications and pre-built bitstreams for the
-Alveo U280, on top of Coyote's driver and build flow.
-
-</td>
-</tr>
-</table>
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/ushell_features_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="img/ushell_features_light.svg">
+  <img src="img/ushell_features_light.svg" alt="Build once, reuse everywhere: each module is shared by every app. Compose at run time: new pipelines without a new bitstream. Isolated in hardware: a capability check on every hop. A few lines of C++: accelerators as dataflow graphs. Fewer reconfigurations: the scheduler reuses loaded modules. Ready to run: bitstreams included for the Alveo U280." width="860">
+</picture>
+</p>
 
 # Documentation & Examples
 
