@@ -1,3 +1,8 @@
+> [!NOTE]
+> This branch is archived and no longer maintained. It is the pre-cleanup
+> history of [`master`](https://github.com/TUM-DSE/microShell/tree/master); use
+> that branch instead.
+
 # µShell: a microkernel-based FPGA shell architecture
 
 
