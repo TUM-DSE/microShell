@@ -68,9 +68,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Visualize lower triangle correlation matrix')
     parser.add_argument('input_csv', help='Path to similarity_matrix.csv')
     parser.add_argument('input_csv_2', help='Path to overlap_matrix.csv')
-    parser.add_argument('-o', '--output', help='Output filename', default='../../plots/composability_2/correlation_heatmap.pdf')
+    parser.add_argument('-o', '--output', help='Output directory', default='../plots/composability_2')
     args = parser.parse_args()
     
     plot_half_correlation_matrix(args.input_csv, args.input_csv_2, args.output)
 
-# python visualize_correlation.py similarity_matrix.csv overlap_matrix.csv -o visualization.png
+# python visualize_correlation.py similarity_matrix.csv overlap_matrix.csv -o <output dir>

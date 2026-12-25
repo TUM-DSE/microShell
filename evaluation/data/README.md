@@ -1,12 +1,12 @@
 # Evaluation data
 
 CSVs and logs consumed by the plot scripts under `evaluation/scripts/`.
-One subdir per paper figure / table — see [REPRODUCE.md](../../REPRODUCE.md)
+One subdir per paper figure / table — see [REPRODUCE.md](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md)
 for the script that produces and consumes each file.
 
 | Dir                   | Paper output        | Contents                                              |
 |-----------------------|---------------------|-------------------------------------------------------|
-| `effectiveness_2/`    | Figure 3            | `effectiveness.csv` (paper + measured rows)           |
+| `effectiveness_2/`    | Figure 3            | `effectiveness.csv`                                   |
 | `scalability_2/`      | Figure 4            | `scalability.csv`                                     |
 | `reconfig_2/`         | Figure 6            | `sched_motive.csv`                                    |
 | `e2e_6.1/`            | Figure 11           | `e2e.csv` (paper + measured rows)                     |

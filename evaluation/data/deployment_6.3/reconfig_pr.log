@@ -37,9 +37,6 @@ May 06 12:28:12 clara coyote-daemon-vfid-0-streaming[9885]: Connection 5 closing
 May 06 12:28:12 clara kernel: fpga_ioctl():user unmapping vFPGA 0 handled
 May 06 12:28:12 clara kernel: unregistration succeeded, cpid 0, hpid 110762, spid 9889
 May 06 12:28:12 clara kernel: fpga device 0 released, spid 9889, ref cnt 0
-May 06 12:28:12 clara sudo[110759]: pam_unix(sudo:session): session closed for user root
-May 06 12:28:15 clara sudo[110771]: chenjiyang : TTY=pts/0 ; PWD=/home/chenjiyang/microShell/build_perf_client_sw ; USER=root ; COMMAND=./bin/test -1 true
-May 06 12:28:15 clara sudo[110771]: pam_unix(sudo:session): session opened for user root(uid=0) by chenjiyang(uid=1019)
 May 06 12:28:15 clara coyote-daemon-vfid-0-streaming[9885]: Connection accepted local, connfd: 2
 May 06 12:28:15 clara coyote-daemon-vfid-0-streaming[9885]: Registered pid: 110774
 May 06 12:28:15 clara coyote-daemon-vfid-0-streaming[9885]: Function id: 1
@@ -85,16 +82,3 @@ May 06 12:28:15 clara coyote-daemon-vfid-0-streaming[9885]: Connection 2 closing
 May 06 12:28:15 clara kernel: fpga_ioctl():user unmapping vFPGA 0 handled
 May 06 12:28:15 clara kernel: unregistration succeeded, cpid 0, hpid 110774, spid 9889
 May 06 12:28:15 clara kernel: fpga device 0 released, spid 9889, ref cnt 0
-May 06 12:28:15 clara sudo[110771]: pam_unix(sudo:session): session closed for user root
-May 06 12:28:20 clara promtail[3561]: level=warn ts=2026-05-06T12:28:20.568184612Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:20 clara promtail[3561]: level=error ts=2026-05-06T12:28:20.568272262Z caller=client.go:430 component=client host=loki.r msg="final error sending batch" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:21 clara promtail[3561]: level=warn ts=2026-05-06T12:28:21.662337387Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:22 clara promtail[3561]: level=warn ts=2026-05-06T12:28:22.352185263Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:23 clara promtail[3561]: level=warn ts=2026-05-06T12:28:23.430860584Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:25 clara promtail[3561]: level=warn ts=2026-05-06T12:28:25.607436512Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:28 clara tincd[3354]: Failed to verify SIG record from xavier (131.159.102.27 port 655)
-May 06 12:28:29 clara tincd[3354]: Failed to verify SIG record from xavier (2a09:80c0:102::27 port 655)
-May 06 12:28:31 clara promtail[3561]: level=warn ts=2026-05-06T12:28:31.003955444Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"
-May 06 12:28:34 clara tincd[3354]: Failed to verify SIG record from xavier (131.159.102.27 port 655)
-May 06 12:28:34 clara tincd[3354]: Failed to verify SIG record from xavier (2a09:80c0:102::27 port 655)
-May 06 12:28:39 clara promtail[3561]: level=warn ts=2026-05-06T12:28:39.166968384Z caller=client.go:419 component=client host=loki.r msg="error sending batch, will retry" status=500 tenant= error="server returned HTTP status 500 Internal Server Error (500): rpc error: code = Unknown desc = Ingester is shutting down"

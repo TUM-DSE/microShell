@@ -8,7 +8,7 @@ paths relative to this directory — run them from here, e.g.
 
 > **Step-by-step reproduction instructions** — including bitgen, measurement,
 > and plotting per section — live in the top-level
-> [REPRODUCE.md](../../REPRODUCE.md). This README is just the index.
+> [REPRODUCE.md](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md). This README is just the index.
 
 | Subdir              | Paper output                                  | Section |
 |---------------------|-----------------------------------------------|---------|
