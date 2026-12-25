@@ -67,40 +67,14 @@ There are no pre-built bitstreams for the single modules, `perf_fpga`,
 `static`, the `<n>vfpga` targets or `resource_usage`; these have to be built
 from source.
 
-### Repository layout
-
-```
-examples_hw/
-├── CMakeLists.txt        # hardware EXAMPLE targets
-└── apps/                 # vFPGA designs: five applications, modules/, perf_fpga, perf_local
-examples_sw/
-├── CMakeLists.txt        # software EXAMPLE targets
-└── apps/                 # host programs: five applications, their _cpusync variants, modules/, perf_fpga, perf_local
-sw/                       # Coyote host library (cThread, cSched, cRnfg, ...) and sw/util/hot_reset.sh
-driver/                   # Coyote Linux kernel driver (coyote_drv)
-hw/                       # Coyote shell HDL, IP, constraints, static checkpoints
-cmake/, scripts/          # Coyote build flow (CMake modules, Vivado Tcl templates)
-bitstreams/               # pre-built bitstreams, see above
-evaluation/               # evaluation scripts, data and plots; overwritten from the master branch by a GitHub workflow, do not edit here
-program_fpga.sh           # program a bitstream from bitstreams/ and load the driver
-run_vivado.sh, auto_fpga.tcl   # helpers called by program_fpga.sh
-shell.nix                 # Nix environment for host-side builds
-```
-
 ## Requirements
 
-- A Xilinx Alveo U280. The pre-built bitstreams and the commands below target
-  this card (`-DFDEV_NAME=u280`).
-- Linux with kernel headers for the running kernel, to build the driver.
-- [Nix](https://nixos.org/download.html). `shell.nix` provides the host-side
-  build environment (cmake, boost, ...).
-- Vivado and Vitis HLS for building bitstreams, and Vivado (hardware manager)
-  for programming over JTAG. `program_fpga.sh` and the commands below start
-  Vivado through a wrapper command named `xilinx-shell`, which is not part of
-  this repository; it has to exist on the host and put `vivado` on the `PATH`.
-
-The evaluation in the paper was run on a host with two AMD EPYC 7413 CPUs,
-Linux 6.9.0-rc7 (NixOS 23.11) and Vivado 2022.x.
+- **FPGA**: AMD Alveo U280 (`-DFDEV_NAME=u280`)
+- **Vivado** and Vitis HLS: developed with 2022.1
+- **Linux**: developed on Linux 6.9, with the headers of the running kernel to
+  build the driver
+- **CMake** ≥ 3.5, a C++17 compiler and Boost; [`shell.nix`](shell.nix)
+  provides all host-side dependencies
 
 ## Build and run
 
@@ -161,9 +135,10 @@ sudo bash ./program_fpga.sh audio_direct_top
 
 The script unloads `coyote_drv`, programs `bitstreams/<stem>.bit` over JTAG
 (using `bitstreams/<stem>.ltx` if present), hot-resets the PCIe device,
-loads `driver/coyote_drv.ko` and sets `vm.nr_hugepages=1024`. The PCI address
-of the FPGA is hard-coded as `e1:00.0` in `program_fpga.sh`; change both
-occurrences if your card is at a different address (see `lspci`).
+loads `driver/coyote_drv.ko` and sets `vm.nr_hugepages=1024`. It needs
+`vivado` on the `PATH` (set `VIVADO_WRAPPER` if Vivado needs a wrapper
+command) and assumes the card is at PCI address `e1:00.0`; set `FPGA_BDF` if
+yours differs (`lspci -d 10ee:`).
 
 ### 5. Run
 
@@ -181,8 +156,9 @@ matching `*_cpu_top` bitstream first.
 
 ## Building bitstreams from source
 
+Source Vivado's `settings64.sh` first.
+
 ```bash
-xilinx-shell
 cd examples_hw && mkdir build_<example> && cd build_<example>
 cmake ../ -DEXAMPLE=<name> -DFDEV_NAME=u280
 make project
@@ -211,19 +187,6 @@ one produces, is described in
 [`REPRODUCE.md`](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md)
 on `master`.
 
-## Troubleshooting
-
-- **`program_fpga.sh` fails at `insmod`**: `driver/coyote_drv.ko` has not been
-  built (step 2), or was built for a different kernel than the one running.
-- **`program_fpga.sh` reports "device ... not found"**: the hard-coded PCI
-  address `e1:00.0` does not match your card.
-- **Programming fails in Vivado**: check that `bitstreams/<stem>.bit` exists
-  for the stem you passed, and that `xilinx-shell` is available to the user
-  running the script.
-- **Not enough hugepages**: `cat /proc/sys/vm/nr_hugepages` should report at
-  least 1024; set it with `sudo sysctl -w vm.nr_hugepages=1024`.
-- **Host program hangs**: kill it and program the FPGA again before retrying.
-
 ## License and attribution
 
 This branch is a derivative of
@@ -232,9 +195,10 @@ Group at ETH Zurich. The shell, driver, host library and build flow are
 Coyote's; the applications under `examples_hw/apps/` and `examples_sw/apps/`
 were added for the µShell evaluation.
 
-The code is released under the MIT license, see [LICENSE.md](LICENSE.md).
-Files derived from Coyote keep their original copyright headers; the
-corresponding third-party license text is reproduced in `LICENSE.md`.
+The code is released under the MIT license, see [LICENSE](LICENSE). Files
+derived from Coyote keep their original copyright headers; the corresponding
+license text is reproduced in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Citation
 

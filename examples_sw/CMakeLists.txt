@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.5)
 project(test)
 
 set(CYT_DIR ${CMAKE_SOURCE_DIR}/../)
@@ -150,6 +150,10 @@ endif()
 if(EXAMPLE STREQUAL "speech_recognition_cpusync")
     set(TARGET_DIR "${CYT_DIR}/examples_sw/apps/speech_recognition_cpusync")
     message("** Example: Speech Recognition (CPU-sync)")
+endif()
+
+if(NOT TARGET_DIR)
+    message(FATAL_ERROR "Unknown or missing -DEXAMPLE=<name>; the valid names are listed in this file.")
 endif()
 
 set(EXEC test)
