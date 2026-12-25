@@ -1,3 +1,8 @@
+> [!NOTE]
+> This branch is archived and no longer maintained. It is the pre-cleanup
+> history of [`baseline`](https://github.com/TUM-DSE/microShell/tree/baseline); use
+> that branch instead.
+
 # µShell: a microkernel-based FPGA shell architecture
 
 µShell is a hardware/OS co-design for modular accelerator deployment. Inspired
