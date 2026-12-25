@@ -28,7 +28,7 @@
 /**
  * perf_counter bring-up: drives the µShell HW perf-counter wrapper end-to-end.
  *
- * Two vFPGAs are routed through the on-chip ioSwitch (Inter_2_TO_DTU_0) so
+ * Two vFPGAs are routed through the on-chip ioSwitch (Inter_2_TO_CEU_0) so
  * that vFPGA 0's output is consumed by vFPGA 1; the cycle counter captured
  * by the HW wrapper is read back via userData() and reported as latency.
  */
@@ -228,7 +228,7 @@ int main(int argc, char *argv[])
         std::vector<std::vector<uint32_t>> dynamicArray(1000, std::vector<uint32_t>(1000, 0));
 
         // ioSwitch routes vFPGA 0's output through the on-chip interconnect
-        // (Inter_2_TO_DTU_0) before it lands back in host memory; the second
+        // (Inter_2_TO_CEU_0) before it lands back in host memory; the second
         // invoke + two userData() polls trigger and read the perf_counter
         // result captured by the HW counter wrapper.
         auto benchmark_lat = [&]() {
@@ -244,7 +244,7 @@ int main(int argc, char *argv[])
                 sg[1].local.offset_r = 6;
                 sg[1].local.offset_w = 6;
 
-                cthread[0]->ioSwitch(IODevs::Inter_2_TO_DTU_0);
+                cthread[0]->ioSwitch(IODevs::Inter_2_TO_CEU_0);
                 cthread[0]->invoke(CoyoteOper::LOCAL_TRANSFER, &sg[0], {true, true, false});
 
                 cthread[0]->invoke(CoyoteOper::LOCAL_TRANSFER, &sg[1], {true, true, false});

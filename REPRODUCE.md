@@ -1,8 +1,7 @@
 # Reproducing the µShell paper
 
 Detailed instructions to rebuild the artifacts behind every figure and table
-in §6 (Evaluation) of the paper. Cross-link from the top-level
-[README.md](README.md).
+in §6 (Evaluation) of the paper.
 
 The µShell repository (this branch) holds the modular shell, runtime, and
 example apps. The Coyote v2 baseline lives on the
@@ -115,8 +114,8 @@ sudo bash ./program_fpga.sh <label>      # e.g. perf_local, audio_ushell_top, 6_
 `program_fpga.sh` resolves `<label>` to `bitstreams/<label>.bit` (plus
 `bitstreams/<label>.ltx` if present), hot-resets the card, loads
 `driver/coyote_drv.ko` (build the driver first), and sets
-`vm.nr_hugepages=1024`. The FPGA's PCI address (`e1:00.0`) is hardcoded in the
-script; adjust it for your host.
+`vm.nr_hugepages=1024`. The FPGA's PCI address defaults to `e1:00.0`; set
+`FPGA_BDF` if yours differs.
 
 The §6.1 driver script [`evaluation/scripts/e2e_6.1/run_e2e.sh`](evaluation/scripts/e2e_6.1/run_e2e.sh)
 picks up the labelled bitstreams in `bitstreams/` on its own, so no copying
@@ -160,6 +159,9 @@ The script enters `nix-shell` at the baseline root on its own. For each
 software (incremental), runs `./test` once per transfer size, and appends one
 row tagged `source=measured`. Run it several times for averaged numbers and
 error bars.
+
+> Note: the script currently drives the monolithic bitstream and host
+> application for both the `ushell` and `ushell_mono` systems.
 
 CSV:
 - `evaluation/data/e2e_6.1/e2e.csv`
@@ -466,8 +468,9 @@ for cells without a measurement. Component mapping:
 
 ## Artifact claims
 
-All figures and tables in §6 of the paper are reproducible with the commands
-above. Numbers may differ from the paper run depending on system state
+All figures and tables in §6 of the paper can be regenerated from the shipped
+data with the commands above; re-measuring §6.2 and §6.3 needs the host
+applications on the `master-legacy` branch (see the notes in those sections). Numbers may differ from the paper run depending on system state
 (driver version, FPGA temperature, hugepage availability, transient queueing
 under Vivado-PR). Pre-built bitstreams under [`bitstreams/`](bitstreams/) let
 you reproduce the host-side measurements without re-running Vivado.

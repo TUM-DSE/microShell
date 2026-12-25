@@ -52,6 +52,7 @@ endif()
 if(EXAMPLE STREQUAL "scheduler")
     set(TARGET_DIR "${CYT_DIR}/examples_sw/apps/scheduler/client")
     message("** Example: Custom scheduler client")
+    include_directories(${TARGET_DIR}/../include)
 endif()
 
 # Composite pipelines
@@ -159,6 +160,10 @@ if(EXAMPLE STREQUAL "perf_client")
 endif()
 
 # Build target
+
+if(NOT TARGET_DIR)
+    message(FATAL_ERROR "Unknown or missing -DEXAMPLE=<name>; the valid names are listed in this file.")
+endif()
 
 set(EXEC test)
 add_executable(${EXEC} ${TARGET_DIR}/main.cpp)

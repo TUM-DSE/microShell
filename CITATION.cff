@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use µShell, please cite the paper below."
+title: "µShell"
+type: software
+repository-code: "https://github.com/TUM-DSE/microShell"
+license: MIT
+authors:
+  - family-names: Chen
+    given-names: Jiyang
+  - family-names: Panda
+    given-names: Anubhav
+  - family-names: Unnibhavi
+    given-names: Harshavardhan
+  - family-names: Koshiba
+    given-names: Atsushi
+  - family-names: Bhatotia
+    given-names: Pramod
+preferred-citation:
+  type: conference-paper
+  title: "µShell: A Microkernel-based FPGA Shell Architecture"
+  authors:
+    - family-names: Chen
+      given-names: Jiyang
+    - family-names: Panda
+      given-names: Anubhav
+    - family-names: Unnibhavi
+      given-names: Harshavardhan
+    - family-names: Koshiba
+      given-names: Atsushi
+    - family-names: Bhatotia
+      given-names: Pramod
+  collection-title: "20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)"
+  year: 2026
+  start: 2103
+  end: 2126
+  publisher:
+    name: "USENIX Association"
+  url: "https://www.usenix.org/conference/osdi26/presentation/chen-jiyang"

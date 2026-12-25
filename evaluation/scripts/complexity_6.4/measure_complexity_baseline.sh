@@ -86,16 +86,8 @@ echo "  base : $baseline_BASE"
 echo "  csv  : $CSV_FILE"
 echo "----"
 
-# Map canonical long names → baseline's actual short SW dir names.
-declare -A baseline_sw_dir=(
-    [audio_processing]=audio
-    [digital_signature]=digi_sign
-    [secure_storage]=secure
-    [signed_compression]=signcomp
-    [speech_recognition]=speech
-)
 for app in audio_processing digital_signature secure_storage signed_compression speech_recognition; do
-    run_scc "$app" "${baseline_sw_dir[$app]}"
+    run_scc "$app" "$app"
 done
 
 echo "----"

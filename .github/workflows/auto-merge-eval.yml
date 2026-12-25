@@ -10,9 +10,11 @@ on:
 jobs:
   merge-directories:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -31,10 +33,12 @@ jobs:
           git checkout "$DST"
           git pull origin "$DST"
 
-          git checkout "$SRC" -- evaluation/
+          # drop first, so files removed on $SRC disappear from $DST too
+          git rm -r -q --ignore-unmatch evaluation
+          git checkout "origin/$SRC" -- evaluation/
 
           if [ -n "$(git status --porcelain)" ]; then
-            git add .
+            git add -A evaluation
             git commit -m "Auto-merge evaluation directory from $SRC to $DST [skip ci]"
             git push origin "$DST"
           else

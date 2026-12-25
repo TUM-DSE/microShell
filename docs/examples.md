@@ -1,13 +1,14 @@
 # Modules and applications
 
 Modules live in [`examples_hw/apps/modules`](../examples_hw/apps/modules):
-`aes-ctr`, `fft`, `quantize`, `rle`, `rsa`, `sha256`, `svm`.
+`aes-ctr`, `fft`, `quantize`, `rle`, `rsa`, `sha256`, `svm`. Each also builds
+on its own with `-DEXAMPLE=<module>` (`aes_ctr` for `aes-ctr`).
 
 | Application          | Modules chained        | `EXAMPLE` target      | Pre-built bitstream  |
 |----------------------|------------------------|-----------------------|----------------------|
 | Audio processing     | fft → quantize → rle   | `audio_processing`    | `audio_ushell_top`   |
 | Digital signature    | sha256 → rsa           | `digital_signature`   | `digital_ushell_top` |
-| Secure storage       | aes-ctr, rle           | `secure_storage`      | `secure_ushell_top`  |
+| Secure storage       | rle → aes-ctr          | `secure_storage`      | `secure_ushell_top`  |
 | Signed compression   | rle → rsa              | `signed_compression`  | `signed_ushell_top`  |
 | Speech recognition   | fft → svm              | `speech_recognition`  | `speech_ushell_top`  |
 
@@ -19,7 +20,7 @@ Coyote-baseline builds (`*_coyote_top`). The baseline sources are on the
 ## A complete example
 
 A digital-signature accelerator — SHA-256 feeding RSA, each in its own vFPGA —
-from [`examples_sw/apps/digital_signature`](../examples_sw/apps/digital_signature/main.cpp):
+condensed from [`examples_sw/apps/digital_signature`](../examples_sw/apps/digital_signature/main.cpp):
 
 ```cpp
 #include "ushell.hpp"

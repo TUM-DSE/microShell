@@ -1,32 +1,39 @@
-echo "running vivado script"
-echo "programming $1"
-if [ -n "$2" ]
-  then
-    cd $2
-fi
-echo "$PWD"
-sudo rmmod coyote_drv
-sudo bash sw/util/hot_reset.sh "e1:00.0"
+#!/usr/bin/env bash
+# Program the FPGA with bitstreams/<label>.bit, re-enumerate the card and load the driver.
+#
+#   sudo bash ./program_fpga.sh <label> [repo-root]
+#
+#   FPGA_BDF        PCI address of the card (default e1:00.0; find yours with `lspci -d 10ee:`)
+#   VIVADO_WRAPPER  command that runs a script with Vivado on PATH
+#                   (default: xilinx-shell if installed, otherwise none)
+set -e
 
-xilinx-shell ./run_vivado.sh $1
-#echo "test"
-sudo bash sw/util/hot_reset.sh "e1:00.0"
-#sudo insmod driver/coyote_drv.ko
-host=`uname -a`
-#echo $host
-if [[ $1 == *"rdma"* ]]; then
-  echo "RDMA bitstream."
-  if [[ $host == *"clara"* ]]; then
-    echo "Installing driver for clara."
-    sudo insmod driver/coyote_drv.ko ip_addr_q0=0x0a000002 mac_addr_q0=000A350E24F2
-    sudo sysctl -w vm.nr_hugepages=1024
-  elif [[ $host == *"amy"* ]]; then
-    echo "Installing driver for amy."
-    sudo insmod driver/coyote_drv.ko ip_addr_q0=0x0a000001 mac_addr_q0=000A350E24D6
-    sudo sysctl -w vm.nr_hugepages=1024
-  fi
-else 
-  echo "Host bitstream."
-  sudo insmod driver/coyote_drv.ko
-  sudo sysctl -w vm.nr_hugepages=1024
+if [ -z "$1" ]; then
+  echo "usage: $0 <label> [repo-root]" >&2
+  exit 1
 fi
+if [ -n "$2" ]; then
+  cd "$2"
+fi
+BDF="${FPGA_BDF:-e1:00.0}"
+if [ -z "${VIVADO_WRAPPER+x}" ] && command -v xilinx-shell >/dev/null; then
+  VIVADO_WRAPPER=xilinx-shell
+fi
+if [ ! -f "bitstreams/$1.bit" ]; then
+  echo "$PWD/bitstreams/$1.bit not found" >&2
+  exit 1
+fi
+
+echo "programming $1 from $PWD"
+sudo rmmod coyote_drv 2>/dev/null || true
+sudo bash sw/util/hot_reset.sh "$BDF" || true   # the card may not be on the bus yet
+
+if [ -n "$VIVADO_WRAPPER" ]; then
+  $VIVADO_WRAPPER ./run_vivado.sh "$1"
+else
+  bash ./run_vivado.sh "$1"
+fi
+
+sudo bash sw/util/hot_reset.sh "$BDF"
+sudo insmod driver/coyote_drv.ko
+sudo sysctl -w vm.nr_hugepages=1024

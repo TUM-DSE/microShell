@@ -103,22 +103,22 @@ declare -A app_short=(
     [speech_recognition]=speech
 )
 
-# SW cmake EXAMPLE names — both baseline and master use the same short forms
-# for composed apps and the same *_mono suffix for monolithic. Baseline doesn't
-# have monolithic SW so ushell_mono only uses master.
+# SW cmake EXAMPLE names — both branches use the long app name for composed
+# apps; master adds a *_monolithic target. Baseline doesn't have monolithic
+# SW so ushell_mono only uses master.
 declare -A sw_composed=(
-    [audio_processing]=audio
-    [digital_signature]=digi_sign
-    [secure_storage]=secure
-    [signed_compression]=signcomp
-    [speech_recognition]=speech
+    [audio_processing]=audio_processing
+    [digital_signature]=digital_signature
+    [secure_storage]=secure_storage
+    [signed_compression]=signed_compression
+    [speech_recognition]=speech_recognition
 )
 declare -A sw_mono=(
-    [audio_processing]=audio_mono
-    [digital_signature]=digi_sign_mono
-    [secure_storage]=secure_mono
-    [signed_compression]=signcomp_mono
-    [speech_recognition]=speech_mono
+    [audio_processing]=audio_processing_monolithic
+    [digital_signature]=digital_signature_monolithic
+    [secure_storage]=secure_storage_monolithic
+    [signed_compression]=signed_compression_monolithic
+    [speech_recognition]=speech_recognition_monolithic
 )
 
 # Per-test timeout (seconds). Composed-pipeline 1 MB runs can legitimately
@@ -176,12 +176,10 @@ unload_driver() {
 # from whichever repo $1 points at; falls back to the other repo if missing.
 # Runs the reset twice with sleeps because a single reset doesn't always
 # clear an FPGA that was mid-DMA when its host process aborted.
-FPGA_PCI_ADDR="e1:00.0"
+FPGA_PCI_ADDR="${FPGA_BDF:-e1:00.0}"
 fpga_hot_reset() {
     local base="$1"
     local script="$base/sw/util/hot_reset.sh"
-    [ -f "$script" ] || script="/scratch/anubhav/microShell/sw/util/hot_reset.sh"
-    [ -f "$script" ] || script="/scratch/anubhav/baseline/microShell/sw/util/hot_reset.sh"
     if [ ! -f "$script" ]; then
         echo "  (hot_reset.sh not found, skipping PCIe reset)"
         return
@@ -287,7 +285,7 @@ run_one_app_system() {
 
     echo "  programming FPGA..."
     if ! run_step "program_fpga" "${app}_${system}_program" \
-            sudo bash ./program_fpga.sh "$label"; then
+            sudo bash ./program_fpga.sh "${label}_top"; then
         return
     fi
 

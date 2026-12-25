@@ -3,7 +3,7 @@
 Rendered figures, one subdir per paper figure / table. The plot scripts
 under `evaluation/scripts/<same-name>/` write here (run them from
 `evaluation/scripts/`; their output paths are relative to that directory). See
-[REPRODUCE.md](../../REPRODUCE.md) for the command that regenerates each.
+[REPRODUCE.md](https://github.com/TUM-DSE/microShell/blob/master/REPRODUCE.md) for the command that regenerates each.
 
 | Dir                   | Paper output        | Files                                              |
 |-----------------------|---------------------|----------------------------------------------------|

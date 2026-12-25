@@ -9,7 +9,3 @@ The results should (hopefully) point to the advantage the FPGA initiated transfe
 On Alveo platforms completion events fired by XDMA signal only the completion within the DMA engine (weird design choice within an XDMA core...). This doesn't measure the time it takes to actually write the data. To measure this, writeback memory should be polled. For this reason, the results will show a much smaller latency for write operations.
 
 This is not the case in Enzian where measurements are actually measuring the correct completion.
-
-## TODO
-
-* Poll on writeback

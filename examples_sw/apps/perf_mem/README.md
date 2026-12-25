@@ -2,6 +2,8 @@
 
 This bring-up benchmark exercises the on-card memory path (HBM/DDR) instead of the host PCIe path. It sweeps transfer sizes through offload/read/write/sync operations on a single vFPGA, with both the source and destination streams pinned to card memory. `hMem` is the data buffer, `sg` is the struct that contains the transfer parameters, and `invoke` starts the transfer.
 
+It needs a shell built with `EN_MEM=1`.
+
 Hint: Results of this benchmark are not checked for correctness.
 
 ## Parameters

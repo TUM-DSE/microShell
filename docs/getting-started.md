@@ -2,11 +2,10 @@
 
 ## Prerequisites
 
-- **FPGA**: AMD Alveo U280. The build flow inherits Coyote's device list
-  (U55C, U200, U250, U280, VCU118, Enzian), but µShell has been developed and
-  evaluated on the U280 only.
-- **Vivado**: developed with 2022.1.
-- **Linux**: developed on Linux 6.9.
+- **FPGA**: AMD Alveo U280. The build flow inherits Coyote's other devices,
+  but µShell has been developed and evaluated on the U280 only.
+- **Vivado** and Vitis HLS: developed with 2022.1.
+- **Linux**: developed and tested on Linux 6.9 only.
 - **CMake** ≥ 3.5 with a C++17 compiler and Boost. A [`shell.nix`](../shell.nix)
   with all host-side dependencies is provided.
 
@@ -21,7 +20,7 @@ cd microShell
 
 ```bash
 cd driver
-make KERNELDIR=/lib/modules/$(uname -r)/build
+make                         # needs the headers of the running kernel
 cd ..
 ```
 
@@ -49,10 +48,16 @@ sudo bash ./program_fpga.sh digital_ushell_top
 sudo ./build_sw/bin/test
 ```
 
-The script assumes the card is at PCI address `e1:00.0` and that Vivado is
-reachable through an `xilinx-shell` wrapper; adjust both for your machine.
+A successful run ends with `SIGNATURE MATCH`.
+
+Run the script from the repository root with a JTAG cable attached and
+`vivado` on the `PATH`. It assumes the card is at PCI address `e1:00.0`; set
+`FPGA_BDF` if yours differs (`lspci -d 10ee:`). If Vivado needs a wrapper
+command, set `VIVADO_WRAPPER`.
 
 ## Build a bitstream from source
+
+Source Vivado's `settings64.sh` first.
 
 ```bash
 mkdir build_hw && cd build_hw
@@ -61,8 +66,10 @@ make project
 make bitgen                  # several hours
 ```
 
-The result is `build_hw/bitstreams/cyt_top.bit`. All hardware targets are
-listed in [`examples_hw/CMakeLists.txt`](../examples_hw/CMakeLists.txt).
+The result is `build_hw/bitstreams/cyt_top.bit`; copy it (and `cyt_top.ltx`)
+to `bitstreams/<name>.bit` to load it with `program_fpga.sh <name>`. All
+hardware targets are listed in
+[`examples_hw/CMakeLists.txt`](../examples_hw/CMakeLists.txt).
 
 ## Next steps
 

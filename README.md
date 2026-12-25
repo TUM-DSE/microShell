@@ -6,7 +6,7 @@
 </picture>
 </p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Paper: OSDI '26](https://img.shields.io/badge/Paper-OSDI%20'26-b45c12.svg)](https://www.usenix.org/conference/osdi26/presentation/chen-jiyang)
 
 # _A microkernel for FPGAs_
@@ -60,7 +60,7 @@ The Coyote baseline that µShell is compared against is on the
 ## Prerequisites
 
 - **FPGA**: AMD Alveo U280
-- **Vivado**: developed with 2022.1
+- **Vivado** and Vitis HLS: developed with 2022.1
 - **Linux**: developed on Linux 6.9
 - **CMake** ≥ 3.5, a C++17 compiler and Boost; a [`shell.nix`](shell.nix) with
   all host-side dependencies is provided
@@ -89,7 +89,7 @@ The full walk-through is in [docs/getting-started.md](docs/getting-started.md).
 [roadmap](docs/design.md#status-and-roadmap) lists where help is most useful.
 Questions, bug reports and ideas are welcome through
 [issues](https://github.com/TUM-DSE/microShell/issues), and so are pull
-requests against `master`.
+requests against `master`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 # Citation
 
@@ -135,6 +135,6 @@ If you use µShell, please cite:
 
 # License
 
-µShell is released under the MIT License; see [LICENSE.md](LICENSE.md).
-Portions derived from Coyote keep their original copyright headers and licence
-terms, which are reproduced in the same file.
+µShell is released under the MIT License; see [LICENSE](LICENSE). Portions
+derived from Coyote keep their original copyright headers and licence terms,
+reproduced in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
